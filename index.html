@@ -218,7 +218,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 13px; line-height: 1.4; text-decoration: none; white-space: nowrap;
       box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
-      animation: si-in .6s ease-out both, si-bob 4s ease-in-out 1.2s infinite;
+      animation: si-in .6s ease-out both;
       transition: border-color .2s, box-shadow .2s;
     }
     .si-note:hover, .si-note:focus-visible { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
@@ -227,8 +227,7 @@
     .si-arrow { color: var(--accent); transition: transform .2s; }
     .si-note:hover .si-arrow { transform: translateX(3px); }
     @keyframes si-ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
-    @keyframes si-in { from { opacity: 0; transform: translateY(-8px); } }
-    @keyframes si-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes si-in { from { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
       .si-note, .si-dot::after { animation: none; }
       .si-arrow { transition: none; }
