@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World history, era by era · CAA Research Group</title>
+<style>
+  :root {
+    --bg: #f7f5f0; --text: #1d1d1b; --muted: #5b5a55; --line: #dcd8cc; --card: #ffffff; --accent: #1f4e79;
+    --wool: #74282a; --wool2: #561b1c; --trim: #c9a24a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69d; --line: #33322e; --card: #1c1c1a; --accent: #8fb8de; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { max-width: 880px; margin: 0 auto; padding: 28px 20px 0; }
+  header a.back { color: var(--accent); text-decoration: none; font-size: 15px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: clamp(28px, 5vw, 40px); margin: 14px 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 4px; font-size: 17px; line-height: 1.5; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+         border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
+
+  /* The wall */
+  .wall { position: relative; margin-top: 18px; }
+  .track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+           padding: 38px calc(50% - var(--slot) / 2) 34px; scrollbar-width: none; --slot: min(380px, 82vw); }
+  .track::-webkit-scrollbar { display: none; }
+  .slot { flex: 0 0 var(--slot); scroll-snap-align: center; display: flex; justify-content: center; align-items: flex-start;
+          height: calc(var(--slot) * 1.36 + 20px); }
+
+  /* One hanging panel */
+  .hang { position: relative; width: 64%; transition: width .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s ease, filter .5s ease;
+          transform: scale(.92); opacity: .62; filter: saturate(.7) brightness(.92); cursor: pointer; border: 0; padding: 0; background: none;
+          color: inherit; font: inherit; text-align: left; }
+  .hang:focus-visible { outline: 1px solid var(--trim); outline-offset: 6px; }
+  /* thin brass rod with small finials */
+  .rod { position: relative; height: 6px; margin: 0 -12px; border-radius: 3px;
+         background: linear-gradient(#d9bd7a, #a8843f 45%, #6f5426); box-shadow: 0 1px 2px rgba(0,0,0,.35); z-index: 2; }
+  .rod::before, .rod::after { content: ""; position: absolute; top: -3px; width: 10px; height: 12px; border-radius: 50% 50% 45% 45%;
+         background: radial-gradient(circle at 35% 30%, #f0dca0, #a8843f 55%, #5e4620); }
+  .rod::before { left: -7px; } .rod::after { right: -7px; }
+  .cord { position: absolute; top: -32px; left: 50%; width: 40%; height: 35px; transform: translateX(-50%);
+          border: 1px solid rgba(201,162,74,.7); border-bottom: 0; border-radius: 60% 60% 0 0 / 100% 100% 0 0; }
+  .cord::before { content: ""; position: absolute; top: -4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #a8843f; }
+  /* fine wool: hairline warp and weft, soft light from above */
+  .cloth { position: relative; margin: -2px 0 0; padding: 20px 18px 78px;
+           background:
+             radial-gradient(120% 70% at 50% 0%, rgba(255,235,200,.10), transparent 60%),
+             repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 2px),
+             repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 2px),
+             linear-gradient(180deg, var(--wool), var(--wool2));
+           color: #f4ead6; box-shadow: 0 18px 30px -12px rgba(0,0,0,.45);
+           clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+           transition: clip-path .5s cubic-bezier(.2,.7,.2,1), padding .5s ease; }
+  /* double hairline trim */
+  .cloth::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201,162,74,.85);
+                   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(201,162,74,.45);
+                   clip-path: inherit; pointer-events: none; }
+  /* small tassel */
+  .fringe { position: absolute; left: 50%; bottom: -15px; width: 6px; height: 18px; transform: translateX(-50%);
+            background: repeating-linear-gradient(90deg, var(--trim) 0 1px, transparent 1px 1.6px); transition: opacity .3s; }
+  .fringe::before { content: ""; position: absolute; top: -5px; left: -2px; width: 10px; height: 6px; border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, #f0dca0, var(--trim) 60%, #8a6a2c); }
+  .num { font-family: Georgia, serif; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--trim); text-align: center; padding-left: .32em; }
+  /* hairline ornament under the era number */
+  .orn { display: flex; align-items: center; gap: 7px; width: 54%; margin: 8px auto 0; }
+  .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,74,.8)); }
+  .orn::after { background: linear-gradient(90deg, rgba(201,162,74,.8), transparent); }
+  .orn i { width: 4px; height: 4px; background: var(--trim); transform: rotate(45deg); }
+  /* matted frame: hairline, a thin mat, another hairline */
+  .art { margin: 12px auto 14px; width: 100%; aspect-ratio: 3 / 4; border: 1px solid rgba(201,162,74,.9);
+         box-shadow: 0 0 0 3px var(--wool2), 0 0 0 4px rgba(201,162,74,.5), 0 6px 14px -6px rgba(0,0,0,.6);
+         background: #2a1a16 center / cover no-repeat; transition: aspect-ratio .5s cubic-bezier(.2,.7,.2,1); }
+  .art.woven { background:
+       repeating-linear-gradient(45deg, rgba(201,162,74,.16) 0 1px, transparent 1px 7px),
+       repeating-linear-gradient(-45deg, rgba(201,162,74,.12) 0 1px, transparent 1px 7px),
+       radial-gradient(80% 60% at 50% 40%, #4a2722, #2e1714);
+       display: grid; place-items: center; font-family: Georgia, serif; font-style: italic; font-size: 34px; color: rgba(201,162,74,.85); }
+  .title { font-family: Georgia, serif; font-weight: normal; font-size: 19px; line-height: 1.25; letter-spacing: .01em; text-align: center; margin: 0; }
+  .years { text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; margin-top: 7px; }
+  .meta { display: none; }
+
+  /* The one in the middle becomes a framed rectangle */
+  .slot.active .hang { width: 100%; transform: none; opacity: 1; filter: none; }
+  .slot.active .cloth { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 100%); padding-bottom: 20px; }
+  .slot.active .fringe { opacity: 0; }
+  /* fine bullion fringe along the bottom edge */
+  .slot.active .hang::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -12px; height: 12px;
+       background: repeating-linear-gradient(90deg, rgba(201,162,74,.9) 0 1px, transparent 1px 3px);
+       -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+  .slot.active .art { aspect-ratio: 16 / 9; position: relative; }
+  .slot.active .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px;
+       border-top: 1px solid rgba(201,162,74,.3); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e6d8bd; font-variant-numeric: tabular-nums; }
+  .play { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--trim); color: #f1dfae; border-radius: 999px;
+          padding: 5px 14px 5px 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
+  .play::before { content: ""; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  .slot.active:not(.soon) .hang:hover .play { background: var(--trim); color: #2a1a16; }
+  .soon .play { border-color: rgba(230,216,189,.35); color: rgba(230,216,189,.8); }
+  .soon .play::before { display: none; }
+
+  /* Arrows + dots */
+  .arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+           background: transparent; color: var(--muted); font-family: Georgia, serif; font-size: 18px; line-height: 1; cursor: pointer; margin: 0 10px;
+           transition: color .2s, border-color .2s; }
+  .arrow:hover { color: var(--text); border-color: var(--muted); }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 11px; padding: 0 0 26px; }
+  .track:not(.ready) .hang, .track:not(.ready) .cloth, .track:not(.ready) .art, .track:not(.ready) .fringe { transition: none !important; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; padding: 0; cursor: pointer;
+         transition: background .25s, border-color .25s, box-shadow .25s; }
+  .dot:hover { border-color: var(--text); }
+  .dot.on { background: var(--trim); border-color: var(--trim); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(201,162,74,.6); }
+
+  p.src { text-align: center; margin: 4px 0 22px; font-size: 15px; }
+  p.src a { color: var(--trim); }
+  main.notes { max-width: 880px; margin: 0 auto; padding: 0 20px 48px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+  /* Player */
+  dialog { border: 0; padding: 0; background: #000; width: min(960px, 96vw); }
+  dialog::backdrop { background: rgba(0,0,0,.8); }
+  dialog video { display: block; width: 100%; }
+  dialog .x { position: absolute; top: 6px; right: 8px; background: rgba(0,0,0,.6); color: #fff; border: 0; font-size: 22px; cursor: pointer; z-index: 2; }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .hang, .cloth, .art { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../../">&larr; CAA Research Group</a>
+  <h1>World history, era by era</h1>
+  <p class="lede">Short videos on how the world got here, one era at a time. Every claim is checked and sourced.</p>
+  <span class="tag">Rough drafts</span>
+</header>
+
+<div class="wall">
+  <div class="track" id="track" tabindex="0" aria-label="Eras"></div>
+</div>
+<div class="dots"><button class="arrow l" aria-label="Previous era">&#8249;</button><span class="dots" id="dots" role="tablist" aria-label="Choose an era" style="padding:0"></span><button class="arrow r" aria-label="Next era">&#8250;</button></div>
+<p class="src"><a id="srclink" href="sources/era1.html">Sources for Era 1</a></p>
+
+<main class="notes">
+  <p>These videos are rough drafts. We're sharing them early so you can see the work as it goes, and they may change before they're final.</p>
+</main>
+
+<dialog id="player"><button class="x" aria-label="Close">&times;</button><video id="vid" controls playsinline></video></dialog>
+
+<script>
+const ERAS = [
+  { n: 1, t: "Early Humans", y: "about 300,000 to about 12,000 years ago", art: "art/era1.jpg", v: "videos/era1.mp4", m: "10:35" },
+  { n: 2, t: "First Farms", y: "about 10,000 BCE to about 4000 BCE", art: "art/era2.jpg", v: "videos/era2.mp4", m: "10:42" },
+  { n: 3, t: "First Cities and Writing", y: "about 4000 BCE to about 2000 BCE", art: "art/era3.jpg", v: "videos/era3.mp4", m: "11:15" },
+  { n: 4, t: "Bronze Age Kingdoms and Their Collapse", y: "about 2000 BCE to about 1000 BCE", art: "art/era4.jpg", v: "videos/era4.mp4", m: "11:23" },
+  { n: 5, t: "Persia, Greece and the Age of Thinkers", y: "about 800 BCE to about 200 BCE", art: "art/era5.jpg", v: "videos/era5.mp4", m: "11:48" },
+  { n: 6, t: "Rome, Han and the Silk Roads", y: "about 200 BCE to about 500 CE", art: "art/era6.jpg", v: "videos/era6.mp4", m: "11:25" },
+  { n: 7, t: "New Faiths, New Empires", y: "about 500 to about 1000 CE", art: "art/era7.jpg", v: "videos/era7.mp4", m: "11:43" },
+  { n: 8, t: "Mongols, Mali and the Black Death", y: "about 1000 to about 1450 CE", art: "art/era8.jpg", v: "videos/era8.mp4", m: "11:45" },
+  { n: 9, t: "Oceans Connected", y: "about 1450 to about 1600 CE", art: "art/era9.jpg", v: "videos/era9.mp4", m: "12:14" },
+  { n: 10, t: "Empires, Slavery and Science", y: "about 1600 to about 1750 CE", art: "art/era10.jpg", v: "videos/era10.mp4", m: "12:18" },
+  { n: 11, t: "Revolutions", y: "about 1750 to about 1850 CE", art: "art/era11.jpg", v: "videos/era11.mp4", m: "13:02" },
+  { n: 12, t: "Industry and Empire", y: "about 1850 to 1914 CE", art: "art/era12.jpg", v: "videos/era12.mp4", m: "12:27" },
+  { n: 13, t: "World Wars", y: "1914 to 1945 CE", art: "art/era13.jpg", v: "videos/era13.mp4", m: "12:41" },
+  { n: 14, t: "Cold War and Decolonization", y: "1945 to 1991 CE", art: "art/era14.jpg", v: "videos/era14.mp4", m: "13:06" },
+  { n: 15, t: "A Connected World", y: "1991 CE to today", art: "art/era15.jpg", v: "videos/era15.mp4", m: "13:06" },
+];
+const track = document.getElementById("track"), dots = document.getElementById("dots");
+ERAS.forEach((e, i) => {
+  const s = document.createElement("div");
+  s.className = "slot" + (e.v ? "" : " soon");
+  s.innerHTML = `<button class="hang" aria-label="Era ${e.n}: ${e.t}">
+      <span class="cord"></span><div class="rod"></div>
+      <div class="cloth">
+        <div class="num">Era ${e.n}</div><div class="orn"><i></i></div>
+        <div class="art${e.art ? "" : " woven"}" ${e.art ? `style="background-image:url('${e.art}')"` : ""}>${e.art ? "" : e.n}</div>
+        <p class="title">${e.t}</p>
+        <div class="years">${e.y}</div>
+        <div class="meta"><span>${e.v ? e.m : "Coming soon"}</span><span class="play">${e.v ? "Watch" : "In the works"}</span></div>
+        <span class="fringe"></span>
+      </div></button>`;
+  s.querySelector(".hang").addEventListener("click", () => {
+    if (!s.classList.contains("active")) return go(i);
+    if (e.v) { const d = document.getElementById("player"), v = document.getElementById("vid"); v.src = e.v; d.showModal(); v.play(); }
+  });
+  track.appendChild(s);
+  const d = document.createElement("button");
+  d.className = "dot"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", `Era ${e.n}`);
+  d.addEventListener("click", () => go(i));
+  dots.appendChild(d);
+});
+const slots = [...track.children], dl = [...dots.children];
+let cur = -1;
+function go(i) { i = Math.max(0, Math.min(slots.length - 1, i)); slots[i].scrollIntoView({ inline: "center", block: "nearest" }); }
+function mark() {
+  const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+  let best = 0, bd = 1e9;
+  slots.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  if (best === cur) return; cur = best;
+  slots.forEach((s, i) => s.classList.toggle("active", i === best));
+  dl.forEach((d, i) => { d.classList.toggle("on", i === best); d.setAttribute("aria-selected", i === best); });
+  const sl = document.getElementById("srclink"); sl.href = `sources/era${best + 1}.html`; sl.textContent = `Sources for Era ${best + 1}: ${ERAS[best].t}`;
+}
+track.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
+window.addEventListener("resize", mark);
+document.querySelector(".arrow.l").onclick = () => go(cur - 1);
+document.querySelector(".arrow.r").onclick = () => go(cur + 1);
+track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
+const dlg = document.getElementById("player");
+dlg.querySelector(".x").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { const v = document.getElementById("vid"); v.pause(); v.removeAttribute("src"); v.load(); });
+const h = /^#era(\d+)$/.exec(location.hash); if (h) { track.style.scrollBehavior = "auto"; go(+h[1] - 1); track.style.scrollBehavior = ""; }
+mark();
+setTimeout(() => track.classList.add("ready"), 60);
+</script>
+</body>
+</html>
