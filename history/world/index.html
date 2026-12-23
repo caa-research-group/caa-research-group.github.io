@@ -3,212 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>World history, era by era · CAA Research Group</title>
+<title>World history · CAA Research Group</title>
 <style>
   :root {
     --bg: #f7f5f0; --text: #1d1d1b; --muted: #5b5a55; --line: #dcd8cc; --card: #ffffff; --accent: #1f4e79;
-    --wool: #74282a; --wool2: #561b1c; --trim: #c9a24a;
+    --wool: #74282a; --wool2: #561b1c; --trim: #c9a24a; --trimtext: #8a6a2c;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69d; --line: #33322e; --card: #1c1c1a; --accent: #8fb8de; }
+    :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69d; --line: #33322e; --card: #1c1c1a; --accent: #8fb8de; --trimtext: #d9bd7a; }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
   body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { max-width: 880px; margin: 0 auto; padding: 28px 20px 0; }
+  header, section, main.notes { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; }
   header a.back { color: var(--accent); text-decoration: none; font-size: 15px; }
   h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: clamp(28px, 5vw, 40px); margin: 14px 0 6px; }
-  .lede { color: var(--muted); margin: 0 0 4px; font-size: 17px; line-height: 1.5; }
+  .lede { color: var(--muted); margin: 0 0 4px; font-size: 17px; line-height: 1.5; max-width: 720px; }
   .tag { display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
          border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-top: 6px; }
+  .count { font-size: 14px; color: var(--muted); margin-left: 8px; }
 
-  /* The wall */
-  .wall { position: relative; margin-top: 18px; }
-  .track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-           padding: 38px calc(50% - var(--slot) / 2) 34px; scrollbar-width: none; --slot: min(380px, 82vw); }
-  .track::-webkit-scrollbar { display: none; }
-  .slot { flex: 0 0 var(--slot); scroll-snap-align: center; display: flex; justify-content: center; align-items: flex-start;
-          height: calc(var(--slot) * 1.36 + 20px); }
-
-  /* One hanging panel */
-  .hang { position: relative; width: 64%; transition: width .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s ease, filter .5s ease;
-          transform: scale(.92); opacity: .62; filter: saturate(.7) brightness(.92); cursor: pointer; border: 0; padding: 0; background: none;
-          color: inherit; font: inherit; text-align: left; }
-  .hang:focus-visible { outline: 1px solid var(--trim); outline-offset: 6px; }
-  /* thin brass rod with small finials */
-  .rod { position: relative; height: 6px; margin: 0 -12px; border-radius: 3px;
-         background: linear-gradient(#d9bd7a, #a8843f 45%, #6f5426); box-shadow: 0 1px 2px rgba(0,0,0,.35); z-index: 2; }
-  .rod::before, .rod::after { content: ""; position: absolute; top: -3px; width: 10px; height: 12px; border-radius: 50% 50% 45% 45%;
-         background: radial-gradient(circle at 35% 30%, #f0dca0, #a8843f 55%, #5e4620); }
-  .rod::before { left: -7px; } .rod::after { right: -7px; }
-  .cord { position: absolute; top: -32px; left: 50%; width: 40%; height: 35px; transform: translateX(-50%);
-          border: 1px solid rgba(201,162,74,.7); border-bottom: 0; border-radius: 60% 60% 0 0 / 100% 100% 0 0; }
-  .cord::before { content: ""; position: absolute; top: -4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #a8843f; }
-  /* fine wool: hairline warp and weft, soft light from above */
-  .cloth { position: relative; margin: -2px 0 0; padding: 20px 18px 78px;
+  /* Timeline: a wool panel with brass hairlines; rows are regions, columns are time slices */
+  .panel { margin: 22px 0 6px; padding: 16px 14px 12px; position: relative; color: #f4ead6;
            background:
              radial-gradient(120% 70% at 50% 0%, rgba(255,235,200,.10), transparent 60%),
              repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 2px),
              repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 2px),
              linear-gradient(180deg, var(--wool), var(--wool2));
-           color: #f4ead6; box-shadow: 0 18px 30px -12px rgba(0,0,0,.45);
-           clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
-           transition: clip-path .5s cubic-bezier(.2,.7,.2,1), padding .5s ease; }
-  /* double hairline trim */
-  .cloth::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201,162,74,.85);
-                   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(201,162,74,.45);
-                   clip-path: inherit; pointer-events: none; }
-  /* small tassel */
-  .fringe { position: absolute; left: 50%; bottom: -15px; width: 6px; height: 18px; transform: translateX(-50%);
-            background: repeating-linear-gradient(90deg, var(--trim) 0 1px, transparent 1px 1.6px); transition: opacity .3s; }
-  .fringe::before { content: ""; position: absolute; top: -5px; left: -2px; width: 10px; height: 6px; border-radius: 50%;
-            background: radial-gradient(circle at 40% 35%, #f0dca0, var(--trim) 60%, #8a6a2c); }
-  .num { font-family: Georgia, serif; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--trim); text-align: center; padding-left: .32em; }
-  /* hairline ornament under the era number */
-  .orn { display: flex; align-items: center; gap: 7px; width: 54%; margin: 8px auto 0; }
-  .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,74,.8)); }
-  .orn::after { background: linear-gradient(90deg, rgba(201,162,74,.8), transparent); }
-  .orn i { width: 4px; height: 4px; background: var(--trim); transform: rotate(45deg); }
-  /* matted frame: hairline, a thin mat, another hairline */
-  .art { margin: 12px auto 14px; width: 100%; aspect-ratio: 3 / 4; border: 1px solid rgba(201,162,74,.9);
-         box-shadow: 0 0 0 3px var(--wool2), 0 0 0 4px rgba(201,162,74,.5), 0 6px 14px -6px rgba(0,0,0,.6);
-         background: #2a1a16 center / cover no-repeat; transition: aspect-ratio .5s cubic-bezier(.2,.7,.2,1); }
-  .art.woven { background:
-       repeating-linear-gradient(45deg, rgba(201,162,74,.16) 0 1px, transparent 1px 7px),
-       repeating-linear-gradient(-45deg, rgba(201,162,74,.12) 0 1px, transparent 1px 7px),
-       radial-gradient(80% 60% at 50% 40%, #4a2722, #2e1714);
-       display: grid; place-items: center; font-family: Georgia, serif; font-style: italic; font-size: 34px; color: rgba(201,162,74,.85); }
-  .title { font-family: Georgia, serif; font-weight: normal; font-size: 19px; line-height: 1.25; letter-spacing: .01em; text-align: center; margin: 0; }
-  .years { text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; margin-top: 7px; }
-  .meta { display: none; }
+           box-shadow: 0 18px 30px -12px rgba(0,0,0,.45); }
+  .panel::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201,162,74,.85); pointer-events: none;
+                   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(201,162,74,.45); }
+  .scroll { overflow-x: auto; position: relative; }
+  .tl { display: grid; grid-template-columns: 128px repeat(19, minmax(30px, 1fr)); min-width: 700px; row-gap: 5px; padding: 6px 6px 2px; }
+  .tick { font-size: 10px; letter-spacing: .04em; color: #e6d8bd; opacity: .8; writing-mode: vertical-rl; transform: rotate(180deg);
+          justify-self: center; padding: 4px 0; white-space: nowrap; }
+  .rlab { font-size: 12px; color: #f1dfae; align-self: center; padding-right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+          background: none; border: 0; text-align: left; cursor: pointer; font-family: inherit; }
+  .rlab:hover { text-decoration: underline; }
+  .bar { height: 22px; margin: 0 1px; border: 1px solid rgba(201,162,74,.75); border-radius: 3px; background: rgba(0,0,0,.12);
+         color: #e6d8bd; font-size: 10px; cursor: pointer; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: clip;
+         font-family: inherit; font-variant-numeric: tabular-nums; transition: background .2s, opacity .2s; }
+  .bar:hover, .bar:focus-visible { background: rgba(201,162,74,.35); outline: none; }
+  .bar.ready { background: linear-gradient(#d9bd7a, #a8843f); color: #2a1a16; border-color: #f0dca0; font-weight: 600; }
+  .bar.dim, .rlab.dim { opacity: .28; }
+  .gridline { border-left: 1px solid rgba(201,162,74,.14); pointer-events: none; }
+  .key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #e6d8bd; padding: 8px 6px 0; }
+  .key i { display: inline-block; width: 16px; height: 10px; border: 1px solid rgba(201,162,74,.75); border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+  .key i.r { background: linear-gradient(#d9bd7a, #a8843f); border-color: #f0dca0; }
+  .tlnote { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
-  /* The one in the middle becomes a framed rectangle */
-  .slot.active .hang { width: 100%; transform: none; opacity: 1; filter: none; }
-  .slot.active .cloth { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 100%); padding-bottom: 20px; }
-  .slot.active .fringe { opacity: 0; }
-  /* fine bullion fringe along the bottom edge */
-  .slot.active .hang::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -12px; height: 12px;
-       background: repeating-linear-gradient(90deg, rgba(201,162,74,.9) 0 1px, transparent 1px 3px);
-       -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
-  .slot.active .art { aspect-ratio: 16 / 9; position: relative; }
-  .slot.active .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px;
-       border-top: 1px solid rgba(201,162,74,.3); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e6d8bd; font-variant-numeric: tabular-nums; }
-  .play { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--trim); color: #f1dfae; border-radius: 999px;
-          padding: 5px 14px 5px 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
-  .play::before { content: ""; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
-  .slot.active:not(.soon) .hang:hover .play { background: var(--trim); color: #2a1a16; }
-  .soon .play { border-color: rgba(230,216,189,.35); color: rgba(230,216,189,.8); }
-  .soon .play::before { display: none; }
+  /* Region filter */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 6px; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px; padding: 5px 12px;
+          font-size: 13px; cursor: pointer; font-family: inherit; }
+  .chip:hover { border-color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--wool); border-color: var(--trim); color: #f4ead6; }
 
-  /* Arrows + dots */
-  .arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
-           background: transparent; color: var(--muted); font-family: Georgia, serif; font-size: 18px; line-height: 1; cursor: pointer; margin: 0 10px;
-           transition: color .2s, border-color .2s; }
-  .arrow:hover { color: var(--text); border-color: var(--muted); }
-  .dots { display: flex; justify-content: center; align-items: center; gap: 11px; padding: 0 0 26px; }
-  .track:not(.ready) .hang, .track:not(.ready) .cloth, .track:not(.ready) .art, .track:not(.ready) .fringe { transition: none !important; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; padding: 0; cursor: pointer;
-         transition: background .25s, border-color .25s, box-shadow .25s; }
-  .dot:hover { border-color: var(--text); }
-  .dot.on { background: var(--trim); border-color: var(--trim); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(201,162,74,.6); }
+  /* Chapter list */
+  ol.list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .ch { display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 14px; align-items: center; padding: 12px 6px;
+        border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+  .ch.hit { animation: hit 1.6s ease; }
+  @keyframes hit { from { background: rgba(201,162,74,.35); } to { background: transparent; } }
+  .ch .no { font-family: Georgia, serif; font-size: 22px; color: var(--trimtext); text-align: right; font-variant-numeric: tabular-nums; }
+  .ch .what { min-width: 0; }
+  .ch .t { font-family: Georgia, serif; font-size: 17px; }
+  .ch .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .ch .sub a { color: var(--accent); }
+  .ch .go { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--trim); color: var(--text); border-radius: 999px;
+            padding: 5px 14px 5px 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: transparent;
+            cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ch .go::before { content: ""; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  .ch .go:hover { background: var(--trim); color: #2a1a16; }
+  .ch .soon { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .ch[hidden] { display: none; }
+  @media (max-width: 560px) { .ch { grid-template-columns: 40px 1fr; } .ch .act { grid-column: 2; } .ch .no { font-size: 18px; } }
 
-  p.src { text-align: center; margin: 4px 0 22px; font-size: 15px; }
-  p.src a { color: var(--trim); }
-  main.notes { max-width: 880px; margin: 0 auto; padding: 0 20px 48px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  main.notes { color: var(--muted); font-size: 15px; line-height: 1.55; padding-top: 18px; padding-bottom: 48px; }
 
   /* Player */
-  dialog { border: 0; padding: 0; background: #000; width: min(960px, 96vw); }
+  dialog { border: 0; padding: 0; background: #000; width: min(960px, 96vw); color: #eee; }
   dialog::backdrop { background: rgba(0,0,0,.8); }
   dialog video { display: block; width: 100%; }
   dialog .x { position: absolute; top: 6px; right: 8px; background: rgba(0,0,0,.6); color: #fff; border: 0; font-size: 22px; cursor: pointer; z-index: 2; }
-  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .hang, .cloth, .art { transition: none; } }
+  dialog .cap { font-size: 13px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px; }
+  dialog .cap a { color: #d9bd7a; }
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="../../">&larr; CAA Research Group</a>
-  <h1>World history, era by era</h1>
-  <p class="lede">Short videos on how the world got here, one era at a time. Every claim is checked and sourced.</p>
-  <span class="tag">Rough drafts</span>
+  <h1>World history</h1>
+  <p class="lede">The whole history of the world in videos, told in time order, one region at a time. Every spoken line is listed on its sources page, with its source or marked Unsourced.</p>
+  <span class="tag">Rough drafts</span><span class="count">145 chapters planned, 8 ready</span>
 </header>
 
-<div class="wall">
-  <div class="track" id="track" tabindex="0" aria-label="Eras"></div>
-</div>
-<div class="dots"><button class="arrow l" aria-label="Previous era">&#8249;</button><span class="dots" id="dots" role="tablist" aria-label="Choose an era" style="padding:0"></span><button class="arrow r" aria-label="Next era">&#8250;</button></div>
-<p class="src"><a id="srclink" href="sources/era1.html">Sources for Era 1</a></p>
+<section aria-label="Timeline">
+  <div class="panel"><div class="scroll"><div class="tl" id="tl"></div></div>
+    <div class="key"><span><i class="r"></i>Ready</span><span><i></i>In the works</span></div></div>
+  <p class="tlnote">Click a bar to jump to its chapter. Each column is one time period; the columns are not to scale.</p>
+</section>
+
+<section aria-label="Chapters">
+  <div class="chips" id="chips" role="group" aria-label="Region"></div>
+  <ol class="list" id="list"></ol>
+</section>
 
 <main class="notes">
-  <p>These videos are rough drafts. We're sharing them early so you can see the work as it goes, and they may change before they're final.</p>
+  <p>These videos are rough drafts. We&#x27;re sharing them early so you can see the work as it goes, and they may change before they&#x27;re final.</p>
+  <p>Chapters still in the works link to the older era video that covers the same years, as a stand-in until the chapter is made.</p>
 </main>
 
-<dialog id="player"><button class="x" aria-label="Close">&times;</button><video id="vid" controls playsinline></video></dialog>
+<dialog id="player"><button class="x" aria-label="Close">&times;</button><video id="vid" controls playsinline></video>
+  <div class="cap"><span id="capt"></span><a id="caps" href="#">Sources</a></div></dialog>
 
 <script>
-const ERAS = [
-  { n: 1, t: "Early Humans", y: "about 300,000 to about 12,000 years ago", art: "art/era1.jpg", v: "videos/era1.mp4", m: "10:35" },
-  { n: 2, t: "First Farms", y: "about 10,000 BCE to about 4000 BCE", art: "art/era2.jpg", v: "videos/era2.mp4", m: "10:42" },
-  { n: 3, t: "First Cities and Writing", y: "about 4000 BCE to about 2000 BCE", art: "art/era3.jpg", v: "videos/era3.mp4", m: "11:15" },
-  { n: 4, t: "Bronze Age Kingdoms and Their Collapse", y: "about 2000 BCE to about 1000 BCE", art: "art/era4.jpg", v: "videos/era4.mp4", m: "11:23" },
-  { n: 5, t: "Persia, Greece and the Age of Thinkers", y: "about 800 BCE to about 200 BCE", art: "art/era5.jpg", v: "videos/era5.mp4", m: "11:48" },
-  { n: 6, t: "Rome, Han and the Silk Roads", y: "about 200 BCE to about 500 CE", art: "art/era6.jpg", v: "videos/era6.mp4", m: "11:25" },
-  { n: 7, t: "New Faiths, New Empires", y: "about 500 to about 1000 CE", art: "art/era7.jpg", v: "videos/era7.mp4", m: "11:43" },
-  { n: 8, t: "Mongols, Mali and the Black Death", y: "about 1000 to about 1450 CE", art: "art/era8.jpg", v: "videos/era8.mp4", m: "11:45" },
-  { n: 9, t: "Oceans Connected", y: "about 1450 to about 1600 CE", art: "art/era9.jpg", v: "videos/era9.mp4", m: "12:14" },
-  { n: 10, t: "Empires, Slavery and Science", y: "about 1600 to about 1750 CE", art: "art/era10.jpg", v: "videos/era10.mp4", m: "12:18" },
-  { n: 11, t: "Revolutions", y: "about 1750 to about 1850 CE", art: "art/era11.jpg", v: "videos/era11.mp4", m: "13:02" },
-  { n: 12, t: "Industry and Empire", y: "about 1850 to 1914 CE", art: "art/era12.jpg", v: "videos/era12.mp4", m: "12:27" },
-  { n: 13, t: "World Wars", y: "1914 to 1945 CE", art: "art/era13.jpg", v: "videos/era13.mp4", m: "12:41" },
-  { n: 14, t: "Cold War and Decolonization", y: "1945 to 1991 CE", art: "art/era14.jpg", v: "videos/era14.mp4", m: "13:06" },
-  { n: 15, t: "A Connected World", y: "1991 CE to today", art: "art/era15.jpg", v: "videos/era15.mp4", m: "13:06" },
-];
-const track = document.getElementById("track"), dots = document.getElementById("dots");
-ERAS.forEach((e, i) => {
-  const s = document.createElement("div");
-  s.className = "slot" + (e.v ? "" : " soon");
-  s.innerHTML = `<button class="hang" aria-label="Era ${e.n}: ${e.t}">
-      <span class="cord"></span><div class="rod"></div>
-      <div class="cloth">
-        <div class="num">Era ${e.n}</div><div class="orn"><i></i></div>
-        <div class="art${e.art ? "" : " woven"}" ${e.art ? `style="background-image:url('${e.art}')"` : ""}>${e.art ? "" : e.n}</div>
-        <p class="title">${e.t}</p>
-        <div class="years">${e.y}</div>
-        <div class="meta"><span>${e.v ? e.m : "Coming soon"}</span><span class="play">${e.v ? "Watch" : "In the works"}</span></div>
-        <span class="fringe"></span>
-      </div></button>`;
-  s.querySelector(".hang").addEventListener("click", () => {
-    if (!s.classList.contains("active")) return go(i);
-    if (e.v) { const d = document.getElementById("player"), v = document.getElementById("vid"); v.src = e.v; d.showModal(); v.play(); }
+const D = {"regions": {"AFR": {"name": "Africa south of the Sahara", "short": "Africa", "incl": "West, Central, East, Southern Africa, the Sahel, the Horn, Madagascar"}, "SWA": {"name": "North Africa and Southwest Asia", "short": "N. Africa, SW Asia", "incl": "Egypt, the Maghreb, Mesopotamia/Iraq, the Levant, Anatolia, Arabia, Iran, the Caucasus"}, "EUR": {"name": "Europe", "short": "Europe", "incl": "incl. Russia west of the Urals, the Balkans, the Mediterranean islands"}, "CAS": {"name": "Central Asia and the steppe", "short": "Central Asia", "incl": "the steppe from Ukraine to Mongolia, Central Asian oases, Tibet, Siberia"}, "SAS": {"name": "South Asia", "short": "South Asia", "incl": "India, Pakistan, Bangladesh, Sri Lanka, Nepal, Afghanistan's east"}, "EAS": {"name": "East Asia", "short": "East Asia", "incl": "China, Korea, Japan, Taiwan"}, "SEA": {"name": "Southeast Asia", "short": "Southeast Asia", "incl": "mainland and island Southeast Asia"}, "NAM": {"name": "North America", "short": "North America", "incl": "Canada, U.S., Arctic, Greenland (U.S. history only as it bears on the world)"}, "MES": {"name": "Mesoamerica and the Caribbean", "short": "Mesoamerica", "incl": "Mexico, Central America, the Caribbean"}, "SAM": {"name": "South America", "short": "South America", "incl": "incl. the Andes and Amazonia"}, "OCE": {"name": "Oceania", "short": "Oceania", "incl": "Australia, New Guinea, the Pacific islands, New Zealand"}}, "ticks": ["Before 300k", "300k–12k ya", "10k–4k BCE", "4k–2k BCE", "2k–1k BCE", "1k–500 BCE", "500–200 BCE", "200 BCE–250", "250–600", "600–1000", "1000–1250", "1250–1450", "1450–1600", "1600–1750", "1750–1850", "1850–1914", "1914–1945", "1945–1991", "1991–now"], "chapters": [{"n": 1, "row": 1, "reg": "AFR", "a": 1, "b": 2, "part": null, "y": "Human origins to 12,000 years ago", "min": 10, "t": "Africa: the first humans", "v": "videos/ch001.mp4", "s": "sources/ch001.html", "m": "24.7 min", "stand": [1]}, {"n": 2, "row": 2, "reg": "SWA", "a": 1, "b": 2, "part": null, "y": "Human origins to 12,000 years ago", "min": 8, "t": "North Africa and Southwest Asia: Crossroads", "v": "videos/ch002.mp4", "s": "sources/ch002.html", "m": "14.6 min", "stand": [1]}, {"n": 3, "row": 3, "reg": "EUR", "a": 1, "b": 2, "part": null, "y": "Human origins to 12,000 years ago", "min": 13, "t": "Europe: ice, ivory and painted caves", "v": "videos/ch003.mp4", "s": "sources/ch003.html", "m": "20.5 min", "stand": [1]}, {"n": 4, "row": 4, "reg": "SAS", "a": 1, "b": 4, "part": null, "y": "Human origins to 2000 BCE", "min": 10, "t": "South Asia, from stone tools to cities", "v": "videos/ch004.mp4", "s": "sources/ch004.html", "m": "17.0 min", "stand": [1, 2, 3]}, {"n": 5, "row": 5, "reg": "EAS", "a": 1, "b": 3, "part": null, "y": "Human origins to 4000 BCE", "min": 12, "t": "East Asia: caves, clay pots and rice", "v": "videos/ch005.mp4", "s": "sources/ch005.html", "m": "21.2 min", "stand": [1, 2]}, {"n": 6, "row": 6, "reg": "SEA", "a": 1, "b": 5, "part": null, "y": "Human origins to 1000 BCE", "min": 9, "t": "Southeast Asia: painters, sailors, farmers", "v": "videos/ch006.mp4", "s": "sources/ch006.html", "m": "18.6 min", "stand": [1, 2, 3, 4]}, {"n": 7, "row": 7, "reg": "CAS", "a": 2, "b": 5, "part": null, "y": "300,000 years ago to 1000 BCE", "min": 11, "t": "Central Asia and the steppe: herds and oases", "v": "videos/ch007.mp4", "s": "sources/ch007.html", "m": "20.1 min", "stand": [1, 2, 3, 4]}, {"n": 8, "row": 8, "reg": "NAM", "a": 2, "b": 3, "part": null, "y": "300,000 years ago to 4000 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [1, 2]}, {"n": 9, "row": 9, "reg": "MES", "a": 2, "b": 6, "part": null, "y": "300,000 years ago to 500 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [1, 2, 3, 4, 5]}, {"n": 10, "row": 10, "reg": "SAM", "a": 2, "b": 4, "part": null, "y": "300,000 years ago to 2000 BCE", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [1, 2, 3]}, {"n": 11, "row": 11, "reg": "OCE", "a": 2, "b": 4, "part": null, "y": "300,000 years ago to 2000 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [1, 2, 3]}, {"n": 12, "row": 12, "reg": "AFR", "a": 3, "b": 5, "part": null, "y": "10,000 BCE to 1000 BCE", "min": 12, "t": "Africa south of the Sahara: lakes and herds", "v": "videos/ch012.mp4", "s": "sources/ch012.html", "m": "20.0 min", "stand": [2, 3, 4]}, {"n": 13, "row": 13, "reg": "SWA", "a": 3, "b": 3, "part": null, "y": "10,000 BCE to 4000 BCE", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [2]}, {"n": 14, "row": 14, "reg": "EUR", "a": 3, "b": 4, "part": null, "y": "10,000 BCE to 2000 BCE", "min": 15, "t": "", "v": "", "s": "", "m": "", "stand": [2, 3]}, {"n": 15, "row": 15, "reg": "SWA", "a": 4, "b": 4, "part": [1, 3], "y": "4000 BCE to 2000 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [3]}, {"n": 16, "row": 15, "reg": "SWA", "a": 4, "b": 4, "part": [2, 3], "y": "4000 BCE to 2000 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [3]}, {"n": 17, "row": 15, "reg": "SWA", "a": 4, "b": 4, "part": [3, 3], "y": "4000 BCE to 2000 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [3]}, {"n": 18, "row": 16, "reg": "EAS", "a": 4, "b": 5, "part": null, "y": "4000 BCE to 1000 BCE", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [3, 4]}, {"n": 19, "row": 17, "reg": "NAM", "a": 4, "b": 7, "part": null, "y": "4000 BCE to 200 BCE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [3, 4, 5]}, {"n": 20, "row": 18, "reg": "SWA", "a": 5, "b": 5, "part": [1, 3], "y": "2000 BCE to 1000 BCE", "min": 7, "t": "", "v": "", "s": "", "m": "", "stand": [4]}, {"n": 21, "row": 18, "reg": "SWA", "a": 5, "b": 5, "part": [2, 3], "y": "2000 BCE to 1000 BCE", "min": 7, "t": "", "v": "", "s": "", "m": "", "stand": [4]}, {"n": 22, "row": 18, "reg": "SWA", "a": 5, "b": 5, "part": [3, 3], "y": "2000 BCE to 1000 BCE", "min": 7, "t": "", "v": "", "s": "", "m": "", "stand": [4]}, {"n": 23, "row": 19, "reg": "EUR", "a": 5, "b": 6, "part": [1, 2], "y": "2000 BCE to 500 BCE", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [4, 5]}, {"n": 24, "row": 19, "reg": "EUR", "a": 5, "b": 6, "part": [2, 2], "y": "2000 BCE to 500 BCE", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [4, 5]}, {"n": 25, "row": 20, "reg": "SAS", "a": 5, "b": 7, "part": null, "y": "2000 BCE to 200 BCE", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [4, 5]}, {"n": 26, "row": 21, "reg": "SAM", "a": 5, "b": 9, "part": null, "y": "2000 BCE to 600", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [4, 5, 6]}, {"n": 27, "row": 22, "reg": "OCE", "a": 5, "b": 10, "part": null, "y": "2000 BCE to 1000", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [4, 5, 6, 7]}, {"n": 28, "row": 23, "reg": "AFR", "a": 6, "b": 8, "part": null, "y": "1000 BCE to 250 CE", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [5, 6]}, {"n": 29, "row": 24, "reg": "SWA", "a": 6, "b": 6, "part": null, "y": "1000 BCE to 500 BCE", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [5]}, {"n": 30, "row": 25, "reg": "CAS", "a": 6, "b": 8, "part": null, "y": "1000 BCE to 250 CE", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [5, 6]}, {"n": 31, "row": 26, "reg": "EAS", "a": 6, "b": 7, "part": null, "y": "1000 BCE to 200 BCE", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [5]}, {"n": 32, "row": 27, "reg": "SEA", "a": 6, "b": 9, "part": null, "y": "1000 BCE to 600", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [5, 6]}, {"n": 33, "row": 28, "reg": "SWA", "a": 7, "b": 7, "part": null, "y": "500 BCE to 200 BCE", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [5]}, {"n": 34, "row": 29, "reg": "EUR", "a": 7, "b": 7, "part": null, "y": "500 BCE to 200 BCE", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [5]}, {"n": 35, "row": 30, "reg": "MES", "a": 7, "b": 9, "part": null, "y": "500 BCE to 600", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [5, 6]}, {"n": 36, "row": 31, "reg": "SWA", "a": 8, "b": 8, "part": null, "y": "200 BCE to 250 CE", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [6]}, {"n": 37, "row": 32, "reg": "EUR", "a": 8, "b": 8, "part": null, "y": "200 BCE to 250 CE", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [6]}, {"n": 38, "row": 33, "reg": "SAS", "a": 8, "b": 9, "part": null, "y": "200 BCE to 600", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [6]}, {"n": 39, "row": 34, "reg": "EAS", "a": 8, "b": 8, "part": null, "y": "200 BCE to 250 CE", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [6]}, {"n": 40, "row": 35, "reg": "NAM", "a": 8, "b": 12, "part": null, "y": "200 BCE to 1450", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [6, 7, 8]}, {"n": 41, "row": 36, "reg": "AFR", "a": 9, "b": 10, "part": null, "y": "250 CE to 1000", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [6, 7]}, {"n": 42, "row": 37, "reg": "SWA", "a": 9, "b": 9, "part": null, "y": "250 CE to 600", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [6]}, {"n": 43, "row": 38, "reg": "EUR", "a": 9, "b": 9, "part": null, "y": "250 CE to 600", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [6]}, {"n": 44, "row": 39, "reg": "CAS", "a": 9, "b": 10, "part": null, "y": "250 CE to 1000", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [6, 7]}, {"n": 45, "row": 40, "reg": "EAS", "a": 9, "b": 10, "part": [1, 2], "y": "250 CE to 1000", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [6, 7]}, {"n": 46, "row": 40, "reg": "EAS", "a": 9, "b": 10, "part": [2, 2], "y": "250 CE to 1000", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [6, 7]}, {"n": 47, "row": 41, "reg": "SWA", "a": 10, "b": 10, "part": [1, 2], "y": "600 to 1000", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [7]}, {"n": 48, "row": 41, "reg": "SWA", "a": 10, "b": 10, "part": [2, 2], "y": "600 to 1000", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [7]}, {"n": 49, "row": 42, "reg": "EUR", "a": 10, "b": 10, "part": null, "y": "600 to 1000", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [7]}, {"n": 50, "row": 43, "reg": "SAS", "a": 10, "b": 11, "part": null, "y": "600 to 1250", "min": 15, "t": "", "v": "", "s": "", "m": "", "stand": [7, 8]}, {"n": 51, "row": 44, "reg": "SEA", "a": 10, "b": 11, "part": null, "y": "600 to 1250", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [7, 8]}, {"n": 52, "row": 45, "reg": "MES", "a": 10, "b": 11, "part": null, "y": "600 to 1250", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [7, 8]}, {"n": 53, "row": 46, "reg": "SAM", "a": 10, "b": 12, "part": null, "y": "600 to 1450", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [7, 8]}, {"n": 54, "row": 47, "reg": "AFR", "a": 11, "b": 11, "part": null, "y": "1000 to 1250", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 55, "row": 48, "reg": "SWA", "a": 11, "b": 11, "part": null, "y": "1000 to 1250", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 56, "row": 49, "reg": "EUR", "a": 11, "b": 11, "part": [1, 2], "y": "1000 to 1250", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 57, "row": 49, "reg": "EUR", "a": 11, "b": 11, "part": [2, 2], "y": "1000 to 1250", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 58, "row": 50, "reg": "CAS", "a": 11, "b": 12, "part": null, "y": "1000 to 1450", "min": 15, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 59, "row": 51, "reg": "EAS", "a": 11, "b": 11, "part": [1, 2], "y": "1000 to 1250", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 60, "row": 51, "reg": "EAS", "a": 11, "b": 11, "part": [2, 2], "y": "1000 to 1250", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 61, "row": 52, "reg": "OCE", "a": 11, "b": 13, "part": null, "y": "1000 to 1600", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [8, 9]}, {"n": 62, "row": 53, "reg": "AFR", "a": 12, "b": 12, "part": null, "y": "1250 to 1450", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 63, "row": 54, "reg": "SWA", "a": 12, "b": 12, "part": null, "y": "1250 to 1450", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 64, "row": 55, "reg": "EUR", "a": 12, "b": 12, "part": null, "y": "1250 to 1450", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 65, "row": 56, "reg": "SAS", "a": 12, "b": 13, "part": [1, 2], "y": "1250 to 1600", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8, 9]}, {"n": 66, "row": 56, "reg": "SAS", "a": 12, "b": 13, "part": [2, 2], "y": "1250 to 1600", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8, 9]}, {"n": 67, "row": 57, "reg": "EAS", "a": 12, "b": 12, "part": null, "y": "1250 to 1450", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [8]}, {"n": 68, "row": 58, "reg": "SEA", "a": 12, "b": 13, "part": null, "y": "1250 to 1600", "min": 15, "t": "", "v": "", "s": "", "m": "", "stand": [8, 9]}, {"n": 69, "row": 59, "reg": "MES", "a": 12, "b": 13, "part": [1, 2], "y": "1250 to 1600", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8, 9]}, {"n": 70, "row": 59, "reg": "MES", "a": 12, "b": 13, "part": [2, 2], "y": "1250 to 1600", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [8, 9]}, {"n": 71, "row": 60, "reg": "AFR", "a": 13, "b": 13, "part": null, "y": "1450 to 1600", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [9]}, {"n": 72, "row": 61, "reg": "SWA", "a": 13, "b": 13, "part": null, "y": "1450 to 1600", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [9]}, {"n": 73, "row": 62, "reg": "EUR", "a": 13, "b": 13, "part": [1, 2], "y": "1450 to 1600", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [9]}, {"n": 74, "row": 62, "reg": "EUR", "a": 13, "b": 13, "part": [2, 2], "y": "1450 to 1600", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [9]}, {"n": 75, "row": 63, "reg": "CAS", "a": 13, "b": 14, "part": null, "y": "1450 to 1750", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [9, 10]}, {"n": 76, "row": 64, "reg": "EAS", "a": 13, "b": 13, "part": null, "y": "1450 to 1600", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [9]}, {"n": 77, "row": 65, "reg": "NAM", "a": 13, "b": 14, "part": null, "y": "1450 to 1750", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [9, 10]}, {"n": 78, "row": 66, "reg": "SAM", "a": 13, "b": 13, "part": null, "y": "1450 to 1600", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [9]}, {"n": 79, "row": 67, "reg": "AFR", "a": 14, "b": 14, "part": null, "y": "1600 to 1750", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [10]}, {"n": 80, "row": 68, "reg": "SWA", "a": 14, "b": 14, "part": null, "y": "1600 to 1750", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [10]}, {"n": 81, "row": 69, "reg": "EUR", "a": 14, "b": 14, "part": null, "y": "1600 to 1750", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [10]}, {"n": 82, "row": 70, "reg": "SAS", "a": 14, "b": 14, "part": null, "y": "1600 to 1750", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [10]}, {"n": 83, "row": 71, "reg": "EAS", "a": 14, "b": 14, "part": null, "y": "1600 to 1750", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [10]}, {"n": 84, "row": 72, "reg": "SEA", "a": 14, "b": 15, "part": null, "y": "1600 to 1850", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [10, 11]}, {"n": 85, "row": 73, "reg": "MES", "a": 14, "b": 15, "part": null, "y": "1600 to 1850", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [10, 11]}, {"n": 86, "row": 74, "reg": "SAM", "a": 14, "b": 15, "part": null, "y": "1600 to 1850", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [10, 11]}, {"n": 87, "row": 75, "reg": "OCE", "a": 14, "b": 15, "part": null, "y": "1600 to 1850", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [10, 11]}, {"n": 88, "row": 76, "reg": "AFR", "a": 15, "b": 15, "part": null, "y": "1750 to 1850", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [11]}, {"n": 89, "row": 77, "reg": "SWA", "a": 15, "b": 16, "part": [1, 2], "y": "1750 to 1914", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [11, 12]}, {"n": 90, "row": 77, "reg": "SWA", "a": 15, "b": 16, "part": [2, 2], "y": "1750 to 1914", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [11, 12]}, {"n": 91, "row": 78, "reg": "EUR", "a": 15, "b": 15, "part": [1, 2], "y": "1750 to 1850", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [11]}, {"n": 92, "row": 78, "reg": "EUR", "a": 15, "b": 15, "part": [2, 2], "y": "1750 to 1850", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [11]}, {"n": 93, "row": 79, "reg": "CAS", "a": 15, "b": 16, "part": null, "y": "1750 to 1914", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [11, 12]}, {"n": 94, "row": 80, "reg": "SAS", "a": 15, "b": 15, "part": null, "y": "1750 to 1850", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [11]}, {"n": 95, "row": 81, "reg": "EAS", "a": 15, "b": 15, "part": null, "y": "1750 to 1850", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [11]}, {"n": 96, "row": 82, "reg": "NAM", "a": 15, "b": 16, "part": null, "y": "1750 to 1914", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [11, 12]}, {"n": 97, "row": 83, "reg": "AFR", "a": 16, "b": 16, "part": [1, 2], "y": "1850 to 1914", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 98, "row": 83, "reg": "AFR", "a": 16, "b": 16, "part": [2, 2], "y": "1850 to 1914", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 99, "row": 84, "reg": "EUR", "a": 16, "b": 16, "part": [1, 2], "y": "1850 to 1914", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 100, "row": 84, "reg": "EUR", "a": 16, "b": 16, "part": [2, 2], "y": "1850 to 1914", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 101, "row": 85, "reg": "SAS", "a": 16, "b": 16, "part": null, "y": "1850 to 1914", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 102, "row": 86, "reg": "EAS", "a": 16, "b": 16, "part": null, "y": "1850 to 1914", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 103, "row": 87, "reg": "SEA", "a": 16, "b": 17, "part": [1, 2], "y": "1850 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12, 13]}, {"n": 104, "row": 87, "reg": "SEA", "a": 16, "b": 17, "part": [2, 2], "y": "1850 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12, 13]}, {"n": 105, "row": 88, "reg": "MES", "a": 16, "b": 17, "part": [1, 2], "y": "1850 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12, 13]}, {"n": 106, "row": 88, "reg": "MES", "a": 16, "b": 17, "part": [2, 2], "y": "1850 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12, 13]}, {"n": 107, "row": 89, "reg": "SAM", "a": 16, "b": 16, "part": null, "y": "1850 to 1914", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12]}, {"n": 108, "row": 90, "reg": "OCE", "a": 16, "b": 17, "part": [1, 2], "y": "1850 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12, 13]}, {"n": 109, "row": 90, "reg": "OCE", "a": 16, "b": 17, "part": [2, 2], "y": "1850 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [12, 13]}, {"n": 110, "row": 91, "reg": "AFR", "a": 17, "b": 17, "part": null, "y": "1914 to 1945", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 111, "row": 92, "reg": "SWA", "a": 17, "b": 17, "part": [1, 2], "y": "1914 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 112, "row": 92, "reg": "SWA", "a": 17, "b": 17, "part": [2, 2], "y": "1914 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 113, "row": 93, "reg": "EUR", "a": 17, "b": 17, "part": [1, 2], "y": "1914 to 1945", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 114, "row": 93, "reg": "EUR", "a": 17, "b": 17, "part": [2, 2], "y": "1914 to 1945", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 115, "row": 94, "reg": "CAS", "a": 17, "b": 19, "part": [1, 2], "y": "1914 to today", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [13, 14, 15]}, {"n": 116, "row": 94, "reg": "CAS", "a": 17, "b": 19, "part": [2, 2], "y": "1914 to today", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [13, 14, 15]}, {"n": 117, "row": 95, "reg": "SAS", "a": 17, "b": 17, "part": null, "y": "1914 to 1945", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 118, "row": 96, "reg": "EAS", "a": 17, "b": 17, "part": [1, 2], "y": "1914 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 119, "row": 96, "reg": "EAS", "a": 17, "b": 17, "part": [2, 2], "y": "1914 to 1945", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 120, "row": 97, "reg": "NAM", "a": 17, "b": 19, "part": [1, 2], "y": "1914 to today", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [13, 14, 15]}, {"n": 121, "row": 97, "reg": "NAM", "a": 17, "b": 19, "part": [2, 2], "y": "1914 to today", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [13, 14, 15]}, {"n": 122, "row": 98, "reg": "SAM", "a": 17, "b": 17, "part": null, "y": "1914 to 1945", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [13]}, {"n": 123, "row": 99, "reg": "AFR", "a": 18, "b": 18, "part": [1, 2], "y": "1945 to 1991", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 124, "row": 99, "reg": "AFR", "a": 18, "b": 18, "part": [2, 2], "y": "1945 to 1991", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 125, "row": 100, "reg": "SWA", "a": 18, "b": 18, "part": [1, 2], "y": "1945 to 1991", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 126, "row": 100, "reg": "SWA", "a": 18, "b": 18, "part": [2, 2], "y": "1945 to 1991", "min": 11, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 127, "row": 101, "reg": "EUR", "a": 18, "b": 18, "part": [1, 2], "y": "1945 to 1991", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 128, "row": 101, "reg": "EUR", "a": 18, "b": 18, "part": [2, 2], "y": "1945 to 1991", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 129, "row": 102, "reg": "SAS", "a": 18, "b": 18, "part": [1, 2], "y": "1945 to 1991", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 130, "row": 102, "reg": "SAS", "a": 18, "b": 18, "part": [2, 2], "y": "1945 to 1991", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 131, "row": 103, "reg": "EAS", "a": 18, "b": 18, "part": [1, 2], "y": "1945 to 1991", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 132, "row": 103, "reg": "EAS", "a": 18, "b": 18, "part": [2, 2], "y": "1945 to 1991", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 133, "row": 104, "reg": "SEA", "a": 18, "b": 18, "part": null, "y": "1945 to 1991", "min": 13, "t": "", "v": "", "s": "", "m": "", "stand": [14]}, {"n": 134, "row": 105, "reg": "MES", "a": 18, "b": 19, "part": null, "y": "1945 to today", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [14, 15]}, {"n": 135, "row": 106, "reg": "SAM", "a": 18, "b": 19, "part": [1, 2], "y": "1945 to today", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [14, 15]}, {"n": 136, "row": 106, "reg": "SAM", "a": 18, "b": 19, "part": [2, 2], "y": "1945 to today", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [14, 15]}, {"n": 137, "row": 107, "reg": "OCE", "a": 18, "b": 19, "part": null, "y": "1945 to today", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [14, 15]}, {"n": 138, "row": 108, "reg": "AFR", "a": 19, "b": 19, "part": [1, 2], "y": "1991 to today", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 139, "row": 108, "reg": "AFR", "a": 19, "b": 19, "part": [2, 2], "y": "1991 to today", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 140, "row": 109, "reg": "SWA", "a": 19, "b": 19, "part": null, "y": "1991 to today", "min": 14, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 141, "row": 110, "reg": "EUR", "a": 19, "b": 19, "part": [1, 2], "y": "1991 to today", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 142, "row": 110, "reg": "EUR", "a": 19, "b": 19, "part": [2, 2], "y": "1991 to today", "min": 8, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 143, "row": 111, "reg": "SAS", "a": 19, "b": 19, "part": null, "y": "1991 to today", "min": 10, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 144, "row": 112, "reg": "EAS", "a": 19, "b": 19, "part": null, "y": "1991 to today", "min": 12, "t": "", "v": "", "s": "", "m": "", "stand": [15]}, {"n": 145, "row": 113, "reg": "SEA", "a": 19, "b": 19, "part": null, "y": "1991 to today", "min": 9, "t": "", "v": "", "s": "", "m": "", "stand": [15]}], "prefix": ""};
+const P = D.prefix, R = D.regions, C = D.chapters;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const label = c => c.t || `${R[c.reg].name}${c.part ? `, part ${c.part[0]} of ${c.part[1]}` : ""}`;
+let region = "ALL";
+
+/* timeline */
+const tl = $("tl");
+tl.insertAdjacentHTML("beforeend", D.ticks.map((t, i) => `<span class="tick" style="grid-row:1;grid-column:${i + 2}">${esc(t)}</span>`).join(""));
+const regs = Object.keys(R);
+regs.forEach((k, ri) => {
+  const row = ri + 2;
+  tl.insertAdjacentHTML("beforeend", `<button class="rlab" data-reg="${k}" style="grid-row:${row};grid-column:1" title="${esc(R[k].name)}">${esc(R[k].short)}</button>`);
+  const rows = {};
+  C.filter(c => c.reg === k).forEach(c => (rows[c.row] = rows[c.row] || []).push(c));
+  Object.values(rows).forEach(cs => {
+    const c0 = cs[0], ready = cs.some(c => c.v);
+    const nums = cs.length > 1 ? `${cs[0].n}–${cs[cs.length - 1].n}` : `${c0.n}`;
+    tl.insertAdjacentHTML("beforeend", `<button class="bar${ready ? " ready" : ""}" data-reg="${k}" data-n="${c0.n}"
+      style="grid-row:${row};grid-column:${c0.a + 1} / ${c0.b + 2}" title="Chapter ${nums}: ${esc(R[k].name)}, ${esc(c0.y)}">${nums}</button>`);
   });
-  track.appendChild(s);
-  const d = document.createElement("button");
-  d.className = "dot"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", `Era ${e.n}`);
-  d.addEventListener("click", () => go(i));
-  dots.appendChild(d);
 });
-const slots = [...track.children], dl = [...dots.children];
-let cur = -1;
-function go(i) { i = Math.max(0, Math.min(slots.length - 1, i)); slots[i].scrollIntoView({ inline: "center", block: "nearest" }); }
-function mark() {
-  const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
-  let best = 0, bd = 1e9;
-  slots.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
-  if (best === cur) return; cur = best;
-  slots.forEach((s, i) => s.classList.toggle("active", i === best));
-  dl.forEach((d, i) => { d.classList.toggle("on", i === best); d.setAttribute("aria-selected", i === best); });
-  const sl = document.getElementById("srclink"); sl.href = `sources/era${best + 1}.html`; sl.textContent = `Sources for Era ${best + 1}: ${ERAS[best].t}`;
+for (let i = 0; i < 19; i++) tl.insertAdjacentHTML("afterbegin", `<span class="gridline" style="grid-row:2 / span ${regs.length};grid-column:${i + 2}"></span>`);
+tl.addEventListener("click", ev => {
+  const b = ev.target.closest(".bar"), l = ev.target.closest(".rlab");
+  if (b) { if (region !== "ALL" && region !== b.dataset.reg) setRegion("ALL"); jump(+b.dataset.n); }
+  else if (l) setRegion(l.dataset.reg);
+});
+
+/* region chips */
+const chips = $("chips");
+[["ALL", "All regions"], ...regs.map(k => [k, R[k].name])].forEach(([k, name]) =>
+  chips.insertAdjacentHTML("beforeend", `<button class="chip" data-reg="${k}" aria-pressed="${k === "ALL"}">${esc(name)}</button>`));
+chips.addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (b) setRegion(b.dataset.reg); });
+function setRegion(k) {
+  region = k;
+  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.reg === k));
+  tl.querySelectorAll(".bar,.rlab").forEach(b => b.classList.toggle("dim", k !== "ALL" && b.dataset.reg !== k));
+  document.querySelectorAll(".ch").forEach(li => li.hidden = k !== "ALL" && li.dataset.reg !== k);
+  history.replaceState(null, "", k === "ALL" ? location.pathname : `#${k.toLowerCase()}`);
 }
-track.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
-window.addEventListener("resize", mark);
-document.querySelector(".arrow.l").onclick = () => go(cur - 1);
-document.querySelector(".arrow.r").onclick = () => go(cur + 1);
-track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
-const dlg = document.getElementById("player");
+
+/* chapter list */
+const list = $("list");
+C.forEach(c => {
+  const stand = c.stand.map(n => `<a href="#" data-era="${n}">Era ${n}</a>`).join(", ");
+  const act = c.v ? `<button class="go" data-n="${c.n}">Watch</button>` : `<span class="soon">In the works</span>`;
+  const extra = c.v
+    ? `${esc(c.m)} · <a href="${P}${esc(c.s)}">Sources</a>`
+    : `About ${c.min} min · Stand-in: ${stand} video (older format)`;
+  list.insertAdjacentHTML("beforeend", `<li class="ch" id="ch${c.n}" data-reg="${c.reg}">
+    <span class="no">${c.n}</span>
+    <div class="what"><div class="t">${esc(label(c))}</div>
+      <div class="sub">${esc(R[c.reg].name)} · ${esc(c.y)} · ${extra}</div></div>
+    <div class="act">${act}</div></li>`);
+});
+list.addEventListener("click", ev => {
+  const g = ev.target.closest(".go"), s = ev.target.closest("a[data-era]");
+  if (g) play(+g.dataset.n);
+  if (s) { ev.preventDefault(); playEra(+s.dataset.era); }
+});
+function jump(n) {
+  const li = $("ch" + n); li.scrollIntoView({ behavior: "smooth", block: "center" });
+  li.classList.remove("hit"); void li.offsetWidth; li.classList.add("hit");
+}
+
+/* player: plays a chapter, then the next ready chapter in the current region filter */
+const dlg = $("player"), vid = $("vid");
+let playing = 0;
+function open(src, cap, srcLink) {
+  vid.src = P + src; $("capt").textContent = cap; $("caps").href = P + srcLink;
+  if (!dlg.open) dlg.showModal(); vid.play();
+}
+function play(n) {
+  const c = C[n - 1]; playing = n;
+  open(c.v, `Chapter ${c.n}: ${label(c)}`, c.s);
+  history.replaceState(null, "", `#ch${n}`);
+}
+function playEra(n) { playing = 0; open(`videos/era${n}.mp4`, `Era ${n} (older format, stand-in)`, `sources/era${n}.html`); }
+vid.addEventListener("ended", () => {
+  if (!playing) return;
+  const next = C.find(c => c.n > playing && c.v && (region === "ALL" || c.reg === region));
+  if (next) play(next.n);
+});
 dlg.querySelector(".x").onclick = () => dlg.close();
-dlg.addEventListener("close", () => { const v = document.getElementById("vid"); v.pause(); v.removeAttribute("src"); v.load(); });
-const h = /^#era(\d+)$/.exec(location.hash); if (h) { track.style.scrollBehavior = "auto"; go(+h[1] - 1); track.style.scrollBehavior = ""; }
-mark();
-setTimeout(() => track.classList.add("ready"), 60);
+dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); playing = 0; });
+
+/* deep links: #ch12, #afr, and the old #eraN links */
+const h = location.hash.slice(1).toUpperCase();
+let m;
+if ((m = /^CH(\d+)$/.exec(h)) && C[+m[1] - 1]) jump(+m[1]);
+else if (R[h]) setRegion(h);
+else if ((m = /^ERA(\d+)$/.exec(h))) { const c = C.find(c => c.stand.includes(+m[1])); if (c) jump(c.n); }
 </script>
 </body>
 </html>
