@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research papers · CAA Research Group</title>
+<meta name="description" content="Math and science results that credit an AI lab or its models, sorted by field, with who made them, how well each one has been checked, and a link to the original.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{--bg:#f7f5f0;--text:#1a1a18;--muted:#54534e;--line:#d5d0c3;--accent:#1c4870;--card:#ffffff;--soft:#e9e5d9;
+--good:#286643;--mid:#1c4870;--self:#63538d;--open:#716f66;--warn:#9c5400;--bad:#992327;--tl:0.9003;--tt:0.4104;--tc:0.0582}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--text:#ecebe6;--muted:#a8a69d;--line:#33322e;--accent:#8fb8de;--card:#1c1c1a;--soft:#262622;
+--good:#7cc49a;--mid:#8fb8de;--self:#b9a8e0;--open:#a8a69d;--warn:#e5a85a;--bad:#ee8a86;--tl:0.2901;--tt:0.8134;--tc:0.0500}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Georgia,"Times New Roman",serif}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui,button,input,select{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:880px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+.home{font-size:15px;text-decoration:none}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.15;font-weight:normal;margin:14px 0 12px}
+h1 a{color:inherit;text-decoration:none}
+.lede{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 24px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.search:focus-within{border-color:var(--accent)}
+.search input{flex:1;min-width:0;border:0;background:none;padding:14px 0;font-size:16px;outline:0}
+h2{font:600 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:48px 0 16px}
+h2.big{font:normal 30px/1.2 Georgia,"Times New Roman",serif;letter-spacing:0;text-transform:none;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+.cat{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.cat:hover{border-color:oklch(var(--tt) .1 var(--h));box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.cat .top{display:flex;justify-content:space-between;align-items:flex-start}
+.cat .sym{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:oklch(var(--tl) var(--tc) var(--h));color:oklch(var(--tt) .1 var(--h));font-size:25px;line-height:1;font-family:"Cambria Math","STIX Two Math",Georgia,"Segoe UI Symbol",serif}
+.cat .n{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat b{display:block;font-weight:normal;font-size:20px;line-height:1.25;margin:12px 0 4px}
+.cat small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sets a{font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;text-decoration:none}
+.sets a:hover{border-color:var(--accent)}
+.back{display:inline-block;font-size:14px;margin-top:28px}
+.back+h2{margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+.bar select{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px;max-width:100%}
+.bar .count{font-size:14px;color:var(--muted);margin-left:auto}
+ol{list-style:none;margin:0;padding:0}
+.item{padding:20px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:20px;font-weight:normal;line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}
+.item h3 a{text-decoration-thickness:1px;text-underline-offset:3px}
+.item p{margin:0 0 9px;max-width:800px;overflow-wrap:anywhere}
+.by{font-size:14px;color:var(--muted);margin-bottom:7px!important}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:6px;color:var(--c)}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.st.open::before,.st.info::before,.st.self::before{background:none;border:2px solid var(--c)}
+.expert{--c:var(--good)}.machine{--c:var(--mid)}.self{--c:var(--self)}.open,.info{--c:var(--open)}.rumor,.disputed{--c:var(--warn)}.wrong{--c:var(--bad)}
+.meta button{border:0;background:none;padding:4px 0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+.tagnew{color:var(--warn)}
+.src{margin:10px 0 0;padding:4px 16px;background:var(--soft);border-radius:10px;font-size:14px}
+.src li{padding:9px 0;overflow-wrap:anywhere}
+.src li+li{border-top:1px solid var(--line)}
+.src span{color:var(--muted);display:block;font-size:13px}
+.more{display:block;margin:24px auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 22px;cursor:pointer}
+.more:hover{border-color:var(--accent)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px 32px;margin:0;font-size:15px}
+.key dt{font-size:14.5px;font-weight:600}
+.key dd{margin:2px 0 0;color:var(--muted)}
+.note{max-width:720px;color:var(--muted);font-size:16px}
+footer{margin-top:56px;padding-top:20px;padding-bottom:44px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.katex{font-size:1.04em}
+.katex.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:bottom}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:520px){body{font-size:16px}header{padding-top:24px}.grid{grid-template-columns:1fr 1fr;gap:10px}.cat{padding:13px 14px}.cat b{font-size:17.5px}.cat small{display:none}
+.bar label{flex:1 1 40%;min-width:0}.bar select{width:100%}.bar .count{width:100%;margin:0}h2{margin-top:36px}h2.big{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="home ui" href="../">&larr; CAA Research Group</a>
+<h1><a href="#">Research papers</a></h1>
+<p class="lede" id="lede">Math and science results that credit an AI lab or its models, sorted by field. Each one says how well it has been checked and links to the original.</p>
+<label class="search ui"><span class="sr">Search all results</span><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search a problem, a person or a lab" autocomplete="off"></label>
+</header>
+<main id="main" aria-live="polite"><p class="note">Loading…</p></main>
+<footer class="ui"><span id="built"></span> Titles, short descriptions and links only. The papers belong to their authors.<br>&copy; 2026 CAA Research Group LLC</footer>
+<script src="katex/katex.min.js"></script>
+<script>
+const S={expert:['Checked by experts','Mathematicians or scientists outside the work checked it, or a journal published it.'],
+machine:['Computer-checked, confirmed','A proof-checking program accepted it, and someone other than the author confirmed that.'],
+self:['Computer-checked by its authors','The authors published a machine-checkable proof. We found no one else who reported running it.'],
+open:['Not checked yet','The authors say it is true. We found no outside check.'],
+disputed:['Disputed','Someone qualified has raised a serious objection.'],
+wrong:['Wrong or withdrawn','An error was found, or the authors took it back.'],
+rumor:['Rumor','Talked about, with no paper or proof to look at.'],
+info:['Background','News, tools, tests or data, not a result to check.']};
+const $=(s,e=document)=>e.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MAC={'\\F':'\\mathbb F','\\A':'\\mathbb A','\\C':'\\mathbb C','\\GL':'\\mathrm{GL}','\\so':'\\mathfrak{so}','\\eps':'\\varepsilon','\\ls':'\\log^*','\\OPT':'\\mathrm{OPT}','\\ex':'\\mathrm{ex}','\\one':'\\mathbf 1','\\transpose':'\\top','\\Q':'\\mathbb Q','\\Z':'\\mathbb Z','\\R':'\\mathbb R','\\N':'\\mathbb N','\\CC':'\\mathbb C','\\SD':'\\mathrm{SD}','\\cF':'\\mathcal F','\\conv':'\\mathrm{conv}','\\pdim':'\\mathrm{pdim}','\\HC':'\\mathrm{HC}','\\nop':'P','\\disc':'\\mathrm{disc}','\\sph':'\\mathbb S^2','\\mbox':'\\text{#1}','\\floor':'\\lfloor #1\\rfloor'};
+const tex=t=>String(t).split(/(\$\$?(?! )[^$]*[^$ ]\$\$?(?!\d))/).map((p,i)=>{if(i%2&&window.katex){try{return katex.renderToString(p.replace(/^\$+|\$+$/g,''),{throwOnError:true,strict:false,trust:false,macros:{...MAC}})}catch(e){}}return esc(p)}).join('');
+const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const day=t=>{const[y,m,d]=(t||'').split('-');return!y?'':m?M[m-1]+(d?' '+ +d:'')+', '+y:y};
+const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const SETS={erdos:['Erdős problems','Questions left by Paul Erdős, numbered as on erdosproblems.com. Many entries are computer proofs of answers people already knew.'],'openai-math':['OpenAI’s math catalogue','The results OpenAI released together in its public math collection.']};
+let D,F={},shown=40,view={};
+const badge=(s,x)=>`<span class="st ${s}">${S[s][0]}</span>`+(x?'<span class="st disputed">One source disputes or withdrew part of this</span>':'');
+function item(e){const n=e.src.length;return`<li class="item"><h3><a href="${esc(e.src[0][1])}" rel="noopener">${tex(e.n)}</a></h3>`+
+(e.p.length||e.w.length?`<p class="by ui">${esc(e.p.length?e.p.join(', '):e.w.join(' and '))}</p>`:'')+(e.d?`<p>${tex(e.d)}</p>`:'')+
+`<div class="meta ui">${badge(e.s,e.x)}${e.new?'<span class="tagnew">Added automatically</span>':''}<span>${e.l.join(', ')}</span><span>${day(e.t)}</span>`+
+(view.f?'':`<a href="#f=${e.f}">${F[e.f][1]}</a>`)+(n>1?`<button aria-expanded="false" data-i="${D.items.indexOf(e)}">${n} sources</button>`:'')+`</div></li>`}
+function sources(e){return'<ul class="src ui" style="list-style:none">'+e.src.map(s=>`<li><a href="${esc(s[1])}" rel="noopener">${tex(s[0])}</a><span>${[esc(s[2]),day(s[3]),s[4]!='info'?S[s[4]][0]:''].filter(Boolean).join(' · ')}</span></li>`).join('')+'</ul>'}
+function home(){const c={};D.items.forEach(e=>c[e.f]=(c[e.f]||0)+1);const g=t=>D.items.filter(e=>(e.g||[]).includes(t)).length;
+const latest=D.items.filter(e=>e.s!='info'&&e.s!='rumor').slice(0,8);
+return`<h2>Browse by field</h2><div class="grid">${D.fields.filter(f=>c[f[0]]).map((f,i)=>`<a class="cat" style="--h:${Math.round(250+i*137.5)%360}" href="#f=${f[0]}"><span class="top"><span class="sym" aria-hidden="true">${f[2]}</span><span class="n ui">${c[f[0]].toLocaleString()}</span></span><b>${f[1]}</b><small class="ui">${f[3]}</small></a>`).join('')}</div>
+<div class="sets ui"><a href="#all=1">All ${D.items.length.toLocaleString()} results</a>${Object.keys(SETS).filter(g).map(t=>`<a href="#g=${t}">${SETS[t][0]} (${g(t)})</a>`).join('')}</div>
+<h2>Newest</h2><ol>${latest.map(item).join('')}</ol>
+<h2>What the labels mean</h2><dl class="key">${Object.entries(S).map(([k,v])=>`<div><dt class="st ui ${k}">${v[0]}</dt><dd>${v[1]}</dd></div>`).join('')}</dl>
+<h2>Before you rely on one</h2><p class="note">Being listed here means an AI lab or its model is credited somewhere in the work. It doesn’t mean the AI solved the problem alone, and it doesn’t mean the result is right. Some entries are computer checks of proofs people had already found. A computer check confirms the exact statement that was typed in, which can be narrower than the headline.</p>`}
+function hits(){const w=fold(view.q||'').split(/\s+/).filter(Boolean);
+let r=D.items.filter(e=>(!view.f||e.f==view.f)&&(!view.g||(e.g||[]).includes(view.g))&&(!view.l||e.l.includes(view.l))&&(!view.s||e.s==view.s||(view.s=='disputed'&&e.x))&&w.every(t=>e.k.includes(t)));
+if(view.o=='sources')r=[...r].sort((a,b)=>b.src.length-a.src.length);if(view.o=='old')r=[...r].reverse();return r}
+function list(){const r=hits(),f=F[view.f],g=SETS[view.g];
+const opt=(k,l,o)=>`<label><span class="sr">${l}</span><select data-k="${k}">${o.map(([v,t])=>`<option value="${v}"${(view[k]||'')==v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+return`<a class="back ui" href="#">← All fields</a><h2 class="big">${f?f[1]:g?g[0]:view.q?'Search results':'All results'}</h2>${f?`<p class="note">${f[3]}.</p>`:g?`<p class="note">${g[1]}</p>`:''}
+<div class="bar ui">${opt('l','Lab',[['','Every lab'],...D.labs.map(l=>[l,l])])}${opt('s','How checked',[['','Checked or not'],...Object.entries(S).map(([k,v])=>[k,v[0]])])}${opt('o','Order',[['','Newest first'],['old','Oldest first'],['sources','Most sources']])}<span class="count">${r.length.toLocaleString()} result${r.length==1?'':'s'}</span></div>
+${r.length?`<ol>${r.slice(0,shown).map(item).join('')}</ol>`:'<p class="note">Nothing matches. Try fewer words, or set the menus back to “Every lab” and “Checked or not”.</p>'}${r.length>shown?'<button class="more">Show more</button>':''}`}
+const fit=()=>{const m=$('#main');m.querySelectorAll('.katex.wide').forEach(k=>k.classList.remove('wide'));const r=m.getBoundingClientRect().right;[...m.querySelectorAll('.katex')].filter(k=>k.getBoundingClientRect().right>r+1).forEach(k=>k.classList.add('wide'))};
+addEventListener('resize',fit);
+function draw(){$('#main').innerHTML=Object.keys(view).length?list():home();document.title=(F[view.f]?F[view.f][1]+' · ':'')+'Research papers · CAA Research Group';fit()}
+function go(ch,rep){view={...view,...ch};delete view.all;for(const k in view)if(!view[k])delete view[k];if(!Object.keys(view).length&&!('q'in ch))view.all='1';shown=40;const h='#'+new URLSearchParams(view);history[rep?'replaceState':'pushState'](null,'',h);draw()}
+function read(){view=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));if(view.f&&!F[view.f])delete view.f;shown=40;$('#q').value=view.q||'';draw()}
+addEventListener('hashchange',()=>{read();scrollTo(0,Object.keys(view).length?$('#main').offsetTop-20:0)});addEventListener('popstate',read);
+let T;$('#q').addEventListener('input',e=>{clearTimeout(T);T=setTimeout(()=>go({q:e.target.value.trim()},true),180)});
+$('#main').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){go({[k]:e.target.value});$(`[data-k=${k}]`).focus()}});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.className=='more'){shown+=40;draw();return}
+const li=b.closest('li'),o=$('.src',li);if(o)o.remove();else li.insertAdjacentHTML('beforeend',sources(D.items[b.dataset.i]));b.setAttribute('aria-expanded',!o);fit()});
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;d.fields.forEach(f=>F[f[0]]=f);d.items.forEach(e=>e.k=fold([e.n,e.d,e.p.join(' '),e.l.join(' '),F[e.f][1]].join(' ')));
+$('#built').textContent='Updated '+day(d.built)+'.';read()}).catch(()=>$('#main').innerHTML='<p class="note">The list didn’t load. Reload the page to try again.</p>');
+</script>
+</body>
+</html>
