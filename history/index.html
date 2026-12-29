@@ -7,7 +7,7 @@
 <style>
   :root {
     --bg: #f7f5f0; --text: #1d1d1b; --muted: #5b5a55; --line: #dcd8cc; --card: #ffffff; --accent: #1f4e79;
-    --wool: #74282a; --wool2: #561b1c; --trim: #c9a24a;
+    --wool: #561424; --wool2: #370a16; --trim: #c89237;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #141413; --text: #ecebe6; --muted: #a8a69d; --line: #33322e; --card: #1c1c1a; --accent: #8fb8de; }
@@ -38,13 +38,13 @@
   .hang:focus-visible { outline: 1px solid var(--trim); outline-offset: 6px; }
   /* thin brass rod with small finials */
   .rod { position: relative; height: 6px; margin: 0 -12px; border-radius: 3px;
-         background: linear-gradient(#d9bd7a, #a8843f 45%, #6f5426); box-shadow: 0 1px 2px rgba(0,0,0,.35); z-index: 2; }
+         background: linear-gradient(#d7af67, #9c7237 45%, #61441f); box-shadow: 0 1px 2px rgba(0,0,0,.35); z-index: 2; }
   .rod::before, .rod::after { content: ""; position: absolute; top: -3px; width: 10px; height: 12px; border-radius: 50% 50% 45% 45%;
-         background: radial-gradient(circle at 35% 30%, #f0dca0, #a8843f 55%, #5e4620); }
+         background: radial-gradient(circle at 35% 30%, #f0d08c, #9c7237 55%, #50371a); }
   .rod::before { left: -7px; } .rod::after { right: -7px; }
   .cord { position: absolute; top: -32px; left: 50%; width: 40%; height: 35px; transform: translateX(-50%);
-          border: 1px solid rgba(201,162,74,.7); border-bottom: 0; border-radius: 60% 60% 0 0 / 100% 100% 0 0; }
-  .cord::before { content: ""; position: absolute; top: -4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #a8843f; }
+          border: 1px solid rgba(200,146,55,.7); border-bottom: 0; border-radius: 60% 60% 0 0 / 100% 100% 0 0; }
+  .cord::before { content: ""; position: absolute; top: -4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #9c7237; }
   /* fine wool: hairline warp and weft, soft light from above */
   .cloth { position: relative; margin: -2px 0 0; padding: 20px 18px 78px;
            background:
@@ -56,29 +56,29 @@
            clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
            transition: clip-path .5s cubic-bezier(.2,.7,.2,1), padding .5s ease; }
   /* double hairline trim */
-  .cloth::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201,162,74,.85);
-                   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(201,162,74,.45);
+  .cloth::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(200,146,55,.85);
+                   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(200,146,55,.45);
                    clip-path: inherit; pointer-events: none; }
   /* small tassel */
   .fringe { position: absolute; left: 50%; bottom: -15px; width: 6px; height: 18px; transform: translateX(-50%);
             background: repeating-linear-gradient(90deg, var(--trim) 0 1px, transparent 1px 1.6px); transition: opacity .3s; }
   .fringe::before { content: ""; position: absolute; top: -5px; left: -2px; width: 10px; height: 6px; border-radius: 50%;
-            background: radial-gradient(circle at 40% 35%, #f0dca0, var(--trim) 60%, #8a6a2c); }
+            background: radial-gradient(circle at 40% 35%, #f0d08c, var(--trim) 60%, #7d5925); }
   .num { font-family: Georgia, serif; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--trim); text-align: center; padding-left: .32em; }
   /* hairline ornament under the era number */
   .orn { display: flex; align-items: center; gap: 7px; width: 54%; margin: 8px auto 0; }
-  .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,74,.8)); }
-  .orn::after { background: linear-gradient(90deg, rgba(201,162,74,.8), transparent); }
+  .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,146,55,.8)); }
+  .orn::after { background: linear-gradient(90deg, rgba(200,146,55,.8), transparent); }
   .orn i { width: 4px; height: 4px; background: var(--trim); transform: rotate(45deg); }
   /* matted frame: hairline, a thin mat, another hairline */
-  .art { margin: 12px auto 14px; width: 100%; aspect-ratio: 3 / 4; border: 1px solid rgba(201,162,74,.9);
-         box-shadow: 0 0 0 3px var(--wool2), 0 0 0 4px rgba(201,162,74,.5), 0 6px 14px -6px rgba(0,0,0,.6);
+  .art { margin: 12px auto 14px; width: 100%; aspect-ratio: 3 / 4; border: 1px solid rgba(200,146,55,.9);
+         box-shadow: 0 0 0 3px var(--wool2), 0 0 0 4px rgba(200,146,55,.5), 0 6px 14px -6px rgba(0,0,0,.6);
          background: #2a1a16 center / cover no-repeat; transition: aspect-ratio .5s cubic-bezier(.2,.7,.2,1); }
   .art.woven { background:
-       repeating-linear-gradient(45deg, rgba(201,162,74,.16) 0 1px, transparent 1px 7px),
-       repeating-linear-gradient(-45deg, rgba(201,162,74,.12) 0 1px, transparent 1px 7px),
-       radial-gradient(80% 60% at 50% 40%, #4a2722, #2e1714);
-       display: grid; place-items: center; font-family: Georgia, serif; font-style: italic; font-size: 34px; color: rgba(201,162,74,.85); }
+       repeating-linear-gradient(45deg, rgba(200,146,55,.16) 0 1px, transparent 1px 7px),
+       repeating-linear-gradient(-45deg, rgba(200,146,55,.12) 0 1px, transparent 1px 7px),
+       radial-gradient(80% 60% at 50% 40%, #43161f, #290a12);
+       display: grid; place-items: center; font-family: Georgia, serif; font-style: italic; font-size: 34px; color: rgba(200,146,55,.85); }
   .title { font-family: Georgia, serif; font-weight: normal; font-size: 19px; line-height: 1.25; letter-spacing: .01em; text-align: center; margin: 0; }
   .years { text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; margin-top: 7px; }
   .meta { display: none; }
@@ -89,12 +89,12 @@
   .slot.active .fringe { opacity: 0; }
   /* fine bullion fringe along the bottom edge */
   .slot.active .hang::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -12px; height: 12px;
-       background: repeating-linear-gradient(90deg, rgba(201,162,74,.9) 0 1px, transparent 1px 3px);
+       background: repeating-linear-gradient(90deg, rgba(200,146,55,.9) 0 1px, transparent 1px 3px);
        -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
   .slot.active .art { aspect-ratio: 16 / 9; position: relative; }
   .slot.active .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px;
-       border-top: 1px solid rgba(201,162,74,.3); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e6d8bd; font-variant-numeric: tabular-nums; }
-  .play { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--trim); color: #f1dfae; border-radius: 999px;
+       border-top: 1px solid rgba(200,146,55,.3); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e6d8bd; font-variant-numeric: tabular-nums; }
+  .play { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--trim); color: #f0d39b; border-radius: 999px;
           padding: 5px 14px 5px 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
   .play::before { content: ""; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
   .slot.active:not(.soon) .hang:hover .play { background: var(--trim); color: #2a1a16; }
@@ -111,7 +111,7 @@
   .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; padding: 0; cursor: pointer;
          transition: background .25s, border-color .25s, box-shadow .25s; }
   .dot:hover { border-color: var(--text); }
-  .dot.on { background: var(--trim); border-color: var(--trim); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(201,162,74,.6); }
+  .dot.on { background: var(--trim); border-color: var(--trim); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(200,146,55,.6); }
 
   p.src { text-align: center; margin: 4px 0 22px; font-size: 15px; }
   p.src a { color: var(--trim); }
