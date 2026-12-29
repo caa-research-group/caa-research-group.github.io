@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-W8TLYO2soPSi+uQOhGacOHQ53TH0QsHRT3Nn6jCtirQ='; script-src 'sha256-1n4JF8wNEtdH+KPrZZd1qqA4TLFft1gXDyrNraB7H+o=' https://platform.twitter.com; img-src data:; connect-src 'self' https://site-counter.caa-research.workers.dev https://caa-research-group.org https://congress-statements.caa-research.workers.dev; frame-src https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>Congress in their own words: written and video statements</title>
+<style>:root{--bg:#f6f3ea;--card:#fffdf7;--fg:#1b1a17;--muted:#625c50;--line:#dcd5c4;--accent:#73540f;--on:#fff;--soft:#efe7d0;--warn:#96480a;--sp:#1b6646;--sr:#34578c;--sq:#69479a;--so:#6b7686;--sn:#96480a;--bf:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--hf:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--w:820px;--rad:3px;--mf:ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#161511;--card:#1f1d18;--fg:#e9e5d9;--muted:#aaa494;--line:#35322a;--accent:#dab561;--on:#1c1607;--soft:#2a2617;--warn:#eaa55d;--sp:#70c99c;--sr:#93b3e8;--sq:#bca4e8;--so:#c0c8d4;--sn:#eaa55d}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--bf)}
+main{max-width:1280px;margin:0 auto;padding:14px 16px 32px}
+h1{font-size:1.35rem;margin:0 0 2px}
+h2{font-size:1.05rem;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+h3{font-size:.92rem;margin:14px 0 4px}
+p{margin:4px 0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.warn{color:var(--warn)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:12px;align-items:start}
+.vid{position:sticky;top:8px}
+.stage{position:relative;aspect-ratio:16/9;min-height:200px;background:#000;border-radius:var(--rad);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.face{color:#fff;text-align:center;padding:16px;max-width:90%}
+.face p{color:#d5d5d5;font-size:.88rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);padding:5px 10px}
+button.play{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650;font-size:1.05rem;padding:10px 22px;margin:6px 0}
+@media (prefers-color-scheme:dark){button.play{color:#10201f}}
+.state{font-weight:650;margin:0 0 6px}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#c22;margin-right:6px}
+.cap{margin:8px 0 2px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.next{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}
+ul.next li{border-bottom:1px solid var(--line)}
+ul.next li:last-child{border-bottom:0}
+ul.next button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:7px 10px}
+ul.next button.on{box-shadow:inset 3px 0 0 var(--accent)}
+ul.next span{display:block}
+ul.sen li{margin:4px 0}
+form{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+form input,form select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}
+form input{flex:1 1 160px;min-width:0}
+ul.feed{display:grid;gap:8px}
+ul.feed li{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:9px 12px}
+ul.feed li.new{border-color:var(--accent)}
+.by{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:.9rem}
+.who{font-weight:650}
+.tag{font-size:.74rem;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:0 7px;font-weight:600}
+.ttl{display:block;margin:3px 0;font-weight:550}
+.txt{font-size:.9rem;margin:2px 0}
+details{margin-top:12px;font-size:.88rem}
+details ul{columns:2;padding-left:18px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:10px;font-size:.86rem;color:var(--muted)}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.vid{position:static}details ul{columns:1}}
+.lane{margin-top:26px}
+.xbox{margin-top:10px;min-height:0}
+.xbox iframe{max-width:100%}
+.xrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;align-items:center}
+.xrow input{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);flex:1 1 220px;min-width:0;max-width:420px}
+button.sm{font-size:.82rem;padding:2px 8px}
+.tag.k{border-color:var(--muted);color:var(--muted)}
+.q{font-size:.92rem;margin:4px 0;padding-left:10px;border-left:3px solid var(--line)}
+.counts{margin-top:6px}
+#olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 14px;align-items:start}
+#olist.on>li{min-height:330px}
+button.play{color:var(--on)}
+ul.feed li.new{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{border-top:6px solid var(--fg)}
+h1,h2{font-family:var(--hf)}
+h1{font-size:1.75rem;line-height:1.2;margin:10px 0 6px}
+h2{font-size:1.25rem;border-bottom:0;border-top:1px solid var(--fg);padding:10px 0 0}
+.ttl{font-family:var(--hf);font-size:1.04rem}
+.q{font-family:var(--hf);border-left-color:var(--accent)}
+.tag{border-radius:2px}
+#wlist{max-height:min(560px,70vh);overflow:auto;padding-right:4px}
+</style>
+</head>
+<body>
+<main>
+<p class="home"><a href="https://caa-research-group.org/">&larr; CAA Research Group</a></p>
+<h1>Congress in their own words: written and video statements</h1>
+<p class="muted">Video and press releases from members of Congress, taken from their own official channels and sites, newest first. The page checks for new items every minute.</p>
+<p class="small">Further down: <a href="#rsec">Remarks</a> · <a href="#psec">On camera</a> · <a href="#xsec">Members' own posts on X</a></p>
+<noscript><p class="warn">This page needs JavaScript to load the video list and the statements.</p></noscript>
+<div class="cols">
+<section class="vid" aria-label="Video">
+<h2>Video</h2>
+<p class="state" id="vstate" aria-live="polite">Loading…</p>
+<div class="stage" id="stage"><div class="face" id="vface">
+<button type="button" class="play" id="vplay" hidden>&#9654; Play</button>
+<p id="vnote" hidden>Pressing Play loads the video player from YouTube. Nothing is loaded from YouTube before that.</p>
+<p id="vnone" hidden>No video to show right now.</p>
+</div></div>
+<p class="cap" id="vcap"></p>
+<p class="small muted" id="vsub"></p>
+<div class="ctl" id="vctl" hidden>
+<button type="button" id="vprevb">Previous</button>
+<button type="button" id="vnextb">Next</button>
+<button type="button" id="vlive" hidden>Watch what is live now</button>
+</div>
+<h3 id="vsenh" hidden>Senate today</h3>
+<p class="small muted" id="vsenp" hidden>The Senate streams on its own site, so these open senate.gov. The times are the scheduled starts.</p>
+<ul class="plain sen" id="vsen"></ul>
+<h3 id="vnexth" hidden>Most recent member videos</h3>
+<ul class="plain next" id="vnext"></ul>
+<p class="small muted counts" id="vparty"></p>
+<p class="small muted" id="vwhen"></p>
+</section>
+<section aria-label="Written statements">
+<h2>Written statements</h2>
+<form id="ff" role="search">
+<select id="fch" aria-label="Chamber"><option value="">House and Senate</option><option>House</option><option>Senate</option></select>
+<select id="fpa" aria-label="Party"><option value="">All parties</option><option value="Democrat">Democrats</option><option value="Republican">Republicans</option><option value="Independent">Independents</option></select>
+<input type="search" id="fq" placeholder="Search: a name, a state, a word" aria-label="Search">
+</form>
+<p class="small muted"><span id="wcount" aria-live="polite">Loading…</span></p>
+<p class="muted" id="wnone" hidden>No statements match.</p>
+<ul class="plain feed" id="wlist"></ul>
+<p><button type="button" id="wmore" hidden>Show more</button></p>
+<p class="small muted counts" id="wparty"></p>
+<p class="small muted" id="wwhen"></p>
+<p class="small muted" id="wcov"></p>
+<details id="wmiss" hidden><summary id="wmisss"></summary><ul id="wmissl"></ul></details>
+</section>
+</div>
+<div class="cols lane">
+<section id="rsec" aria-label="Remarks">
+<h2>Remarks</h2>
+<p class="small muted">What members said outside their official statements: TV interviews with a published transcript, and town halls. These are remarks, not official statements. A quote is the member's own words from the linked transcript, kept short.</p>
+<p class="muted" id="rnone" hidden>No remarks are listed yet.</p>
+<ul class="plain feed" id="rlist"></ul>
+<p class="small muted counts" id="rcount"></p>
+<p class="small muted" id="rtown"></p>
+<details id="rnotbox" hidden><summary>What this lane does not cover yet</summary><ul id="rnot"></ul></details>
+<p class="small muted" id="rwhen"></p>
+</section>
+<section id="psec" aria-label="On camera">
+<h2>On camera: members speaking, posted by reporters and C-SPAN</h2>
+<p class="small muted">Members in their own words, on video or quoted directly, in posts on X by reporters and C-SPAN. The words are the member's; the post belongs to whoever published it. The posts load from X (platform.twitter.com) when you scroll down to this section; nothing loads from X before that, and a post its author deletes is gone here too.</p>
+<p class="muted" id="pnone" hidden>No posts are listed yet.</p>
+<ul class="plain feed" id="plist"></ul>
+<p class="small muted counts" id="pcount"></p>
+<p class="small muted" id="pwhen"></p>
+</section>
+</div>
+<section class="lane" id="xsec" aria-label="Members' own posts on X">
+<h2>Members' own posts on X</h2>
+<p class="small muted">Posts from members' official accounts, newest first, shown by X's own embed. These are the members' posts that turned up in our reading of X, so the list is not complete and not even across parties. They load from X (platform.twitter.com) when you scroll down to this section; nothing is loaded from X before that, and from then on X receives your IP address and may store data in your browser. No post is copied onto this page, and a post its author deletes is gone here too.</p>
+<p class="muted" id="onone" hidden>No posts are listed yet.</p>
+<ul class="plain feed" id="olist"></ul>
+<p class="small muted counts" id="ocount"></p>
+<p class="small muted" id="owhen"></p>
+<h3>One member's account</h3>
+<p class="small muted">Every written statement above has a Load X posts button for that member's account. <span id="xcount"></span></p>
+<p class="small" id="xhead" aria-live="polite"></p>
+<div class="xbox" id="xout"></div>
+<div id="xlistrow" hidden>
+<h3>House members, one list</h3>
+<p class="small muted" id="xlistsrc"></p>
+<p><button type="button" id="xlistb">Load the House list from X</button></p>
+<div class="xbox" id="xlistout"></div>
+</div>
+</section>
+<footer>
+<p><b>How this page is made.</b> A reader visits each member's own official site and official YouTube channel, the same way for every member of every party. Titles and text are the member's office's own words, cut short where marked with an ellipsis; nothing is rewritten or summarized. Each item links to the page it came from. Listing a statement isn't an endorsement of it.</p>
+<p><b>Times.</b> Where a site prints only a date, the date is shown, with the time the reader first saw the item if that was the same day. Video times are approximate, worked out from the age YouTube shows.</p>
+<p><b>Video.</b> When the House floor or one of a short list of committee channels is streaming, that is offered first. Otherwise the most recent videos from members' official channels play one after another, at most two per member. Pressing Play loads the player from YouTube (youtube-nocookie.com); from then on YouTube receives your IP address and may store data in your browser.</p>
+<p><b>Remarks, On camera and X.</b> Official statements stay in their own column. Remarks and posts by reporters are labeled as such and are found by reading, so they are not complete; the counts by party under each list show what was found, as it is. Posts on X are shown only through X's own embed.</p>
+<p>Not affiliated with any member, party, committee or with Congress.</p>
+<p>This site counts visits as daily totals by page and country. No cookies. The count keeps no IP addresses or per-visitor records.</p>
+</footer>
+</main>
+<script>(function(){try{
+var L=location,P=L.pathname,W='.caa-research.workers.dev',M='https://caa-research-group.org',main=L.origin===M,framed=window.top!==window,you=false;
+if(!main&&L.hostname.slice(-W.length)!==W)return;
+function count(){
+var C='https://site-counter.caa-research.workers.dev/hit',KEY='site-count-you',ao=L.ancestorOrigins;
+function send(e){fetch(C+'?p='+encodeURIComponent(P)+'&e='+e,{method:'POST',keepalive:true}).catch(function(){});}
+try{
+if(L.hash==='#not-me'){localStorage.setItem(KEY,'1');history.replaceState(null,'',P+L.search);}
+you=localStorage.getItem(KEY)==='1';
+}catch(e){}
+if(ao&&ao.length&&/^http:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(ao[ao.length-1]))you=true;
+if(navigator.webdriver){send('auto');return;}
+if(you){send('you');return;}
+send(framed?'load_f':'load');
+var done=false,seen=0,inView=!framed,timer,ON=['wheel','touchstart','pointerdown','keydown'];
+function engaged(ev){if(done||(ev&&!ev.isTrusted))return;done=true;clearInterval(timer);ON.forEach(function(t){removeEventListener(t,engaged,true);});send(framed?'engaged_f':'engaged');}
+ON.forEach(function(t){addEventListener(t,engaged,{passive:true,capture:true});});
+if(framed&&window.IntersectionObserver)new IntersectionObserver(function(es){inView=es[es.length-1].isIntersecting;}).observe(document.documentElement);
+timer=setInterval(function(){if(document.visibilityState==='visible'&&inView&&++seen>=30)engaged();},1000);
+}
+/* A page that moved to the main site: its old address forwards once the new page answers (which then counts the visit);
+   if the new page doesn't answer, the old one stays and counts. */
+function forward(){
+var to={'legal-help-by-state':'/legal-help/','congress-commitments':'/congress/','congress-statements':'/congress-statements/','ai-economy-prep':'/superintelligence/'}[L.hostname.slice(0,-W.length)],h=L.hash;
+if(!to||framed)return;
+if(!h&&to==='/superintelligence/'&&/^\/(index(\.html)?)?$/.test(P))h='#today';
+to=M+to+P.replace(/^\/preparar(\.html)?$/,'/es/').replace(/(index|prepare)(\.html)?$/,'').slice(1);
+try{if(!h&&localStorage.getItem('site-count-you')==='1')h='#not-me';}catch(e){}
+fetch(to,{method:'HEAD'}).then(function(r){if(!r.ok)throw 0;L.replace(to+h);}).catch(count);
+return true;
+}
+/* On the main site a page that updates itself carries where its newest copy is. A newer copy replaces the page;
+   if it can't be read, or its code differs from this page's, the copy published here stays. */
+function meta(n,s){if(!s){var m=document.querySelector('meta[name="'+n+'"]');return m&&m.content;}
+var r=new RegExp('<meta name="'+n+'" content="([^"]*)"').exec(s);return r&&r[1];}
+function csp(s){var r=/Content-Security-Policy" content="([^"]*)"/.exec(s);return r&&r[1];}
+function fresh(url){
+var used=false,A=new AbortController(),ON=['wheel','touchstart','pointerdown','keydown'],now=meta('page-version'),
+mine=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+function use(){used=true;}
+ON.forEach(function(t){addEventListener(t,use,{passive:true,capture:true});});
+setTimeout(function(){A.abort();},15000);
+fetch(url,{cache:'no-cache',signal:A.signal}).then(function(r){
+if(!r.ok)throw 0;
+var rd=r.body.getReader(),D=new TextDecoder(),s='',v;
+return (function pump(){return rd.read().then(function(x){
+s+=D.decode(x.value||new Uint8Array(),{stream:!x.done});
+if(!v&&(v=meta('page-version',s))&&v===now){A.abort();return '';}
+return x.done?s:pump();});})();
+}).then(function(s){return new Promise(function(ok){
+if(document.readyState!=='loading')ok(s);else document.addEventListener('DOMContentLoaded',function(){ok(s);});});
+}).then(function(s){
+ON.forEach(function(t){removeEventListener(t,use,true);});
+if(used||!s||!/<\/html>\s*$/.test(s)||csp(s)!==mine)return count();
+window.caaFresh=1;document.open();document.write(s);document.close();
+}).catch(count);
+}
+if(!main){if(!forward())count();return;}
+if(window.caaFresh){count();if(L.hash)setTimeout(function(){var e=document.getElementById(decodeURIComponent(L.hash.slice(1)));if(e)e.scrollIntoView();},0);return;}
+var from=meta('fresh-from');
+if(from&&!framed)fresh(from);else count();
+}catch(e){}})();
+
+(function(){
+'use strict';
+var YT='https://www.youtube-nocookie.com',POLL=60000,PAGE=150;
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function link(href,text,cls){var a=el('a',cls,text);if(/^https?:\/\//i.test(href||'')){a.href=href;a.target='_blank';a.rel='noopener noreferrer';}return a;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+var PARTY={Democrat:'D',Republican:'R',Independent:'I'};
+function who(x){return x.name+' ('+(PARTY[x.party]||x.party||'?')+'-'+x.state+')';}
+function day(d,tz){var o={month:'short',day:'numeric'};if(tz)o.timeZone=tz;return d.toLocaleDateString(undefined,o);}
+function clock(d){return d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
+function stamp(iso){var d=new Date(iso);return day(d)+', '+clock(d);}
+function ago(iso){var m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000));
+if(m<60)return m+(m===1?' minute ago':' minutes ago');var h=Math.round(m/60);
+if(h<48)return h+(h===1?' hour ago':' hours ago');return Math.round(h/24)+' days ago';}
+function get(url,ok){if(location.hostname==='caa-research-group.org')url='https://congress-statements.caa-research.workers.dev/'+url;fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(ok).catch(function(){});}
+function fresh(node,iso,what){var hrs=(Date.now()-Date.parse(iso))/3600000;
+node.textContent=what+' '+stamp(iso)+(hrs>3?'. That is '+Math.round(hrs)+' hours ago: the reader may not be running.':'.');
+node.className='small '+(hrs>3?'warn':'muted');}
+
+/* ---------- video ---------- */
+var V={live:[],senate:[],queue:[]},cur=null,playing=false,frame=null,token=0,heard=false,knock=null,errors=0;
+function first(){return V.live[0]?mark(V.live[0]):(V.queue[0]||null);}
+function mark(x){x.isLive=true;return x;}
+function caption(){
+var c=$('vcap'),s=$('vsub');clear(s);
+if(!cur){c.textContent='';return;}
+c.textContent=cur.title||'';
+if(cur.isLive){s.appendChild(document.createTextNode(cur.source+' \u00b7 live \u00b7 '));}
+else{s.appendChild(document.createTextNode(who(cur)+' \u00b7 '+cur.chamber+' \u00b7 posted about '+ago(cur.approx)+' \u00b7 '));}
+s.appendChild(link(cur.url,'Watch on YouTube'));
+}
+function state(){
+var n=$('vstate');clear(n);
+if(V.live.length){n.appendChild(el('span','dot'));n.appendChild(document.createTextNode('Live now: '+V.live[0].source));}
+else if(V.queue.length){n.textContent="Nothing live right now. Showing the most recent videos from members' official channels.";}
+else{n.textContent='Nothing live right now, and no recent member videos were found.';}
+var b=$('vlive');b.hidden=!(playing&&V.live.length&&!(cur&&cur.isLive));
+}
+function face(){
+var has=!!cur;$('vplay').hidden=!has;$('vnote').hidden=!has;
+$('vnone').hidden=has;
+}
+function upnext(){
+var ul=$('vnext');clear(ul);
+V.queue.forEach(function(x){var li=el('li'),b=el('button',cur&&cur.id===x.id?'on':'');b.type='button';
+b.appendChild(el('span','',x.title));b.appendChild(el('span','small muted',who(x)+' \u00b7 about '+ago(x.approx)));
+b.addEventListener('click',function(){errors=0;play(x);});li.appendChild(b);ul.appendChild(li);});
+$('vnexth').hidden=!V.queue.length;
+}
+function senate(){
+var ul=$('vsen');clear(ul);
+V.senate.forEach(function(x){var li=el('li');li.appendChild(link(x.url,x.label));
+var d=new Date(x.start);li.appendChild(el('span','small muted',' \u00b7 scheduled for '+day(d)+', '+clock(d)+(x.room?' \u00b7 '+x.room:'')));ul.appendChild(li);});
+$('vsenh').hidden=!V.senate.length;$('vsenp').hidden=!V.senate.length;
+}
+function play(x){
+if(!x||!/^[A-Za-z0-9_-]{11}$/.test(x.id))return;
+cur=x;playing=true;token++;heard=false;
+var st=$('stage');if(frame){st.removeChild(frame);frame=null;}
+$('vface').hidden=true;
+var f=document.createElement('iframe');
+f.title='Video player';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+f.referrerPolicy='strict-origin-when-cross-origin';
+f.src=YT+'/embed/'+x.id+'?autoplay=1&enablejsapi=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+var mine=token,tries=0;
+f.addEventListener('load',function(){clearInterval(knock);knock=setInterval(function(){
+if(mine!==token||heard||++tries>20){clearInterval(knock);return;}
+try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),YT);
+f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onError'],id:1,channel:'widget'}),YT);}catch(e){}
+},500);});
+st.appendChild(f);frame=f;
+$('vctl').hidden=false;caption();state();upnext();
+}
+function next(step){
+if(!V.queue.length){return;}
+var i=-1;if(cur&&!cur.isLive){V.queue.forEach(function(x,k){if(x.id===cur.id)i=k;});}
+var n=V.queue.length;play(V.queue[((i+(step||1))%n+n)%n]);
+}
+var done=-1;
+function ended(){if(done===token)return;done=token;errors=0;if(cur&&cur.isLive&&V.live.length&&V.live[0].id!==cur.id){play(mark(V.live[0]));}else{next(1);}}
+addEventListener('message',function(e){
+if(e.origin!==YT||!frame||e.source!==frame.contentWindow)return;
+var d;try{d=JSON.parse(e.data);}catch(x){return;}
+heard=true;
+if(d.event==='infoDelivery'&&d.info&&d.info.playerState===0)ended();
+else if(d.event==='onStateChange'&&d.info===0)ended();
+else if(d.event==='onError'){errors++;if(errors<=V.queue.length){var t=token;setTimeout(function(){if(t===token){done=token;next(1);}},1500);}}
+});
+function video(d){
+V={live:d.live||[],senate:d.senate||[],queue:d.queue||[]};
+if(!playing){cur=first();face();caption();}
+state();upnext();senate();
+$('vparty').textContent=V.queue.length?'Member videos in this list. '+tally(V.queue):'';
+if(d.generated)fresh($('vwhen'),d.generated,'Video sources last checked');
+}
+$('vplay').addEventListener('click',function(){errors=0;play(cur||first());});
+$('vnextb').addEventListener('click',function(){errors=0;next(1);});
+$('vprevb').addEventListener('click',function(){errors=0;next(-1);});
+$('vlive').addEventListener('click',function(){if(V.live[0])play(mark(V.live[0]));});
+
+/* ---------- written ---------- */
+var W=[],known=null,shown=PAGE,total=0;
+function match(x,ch,pa,words){
+if(ch&&x.chamber!==ch)return false;if(pa&&x.party!==pa)return false;
+if(words.length){var t=(x.name+' '+x.state+' '+x.title+' '+x.text).toLowerCase();return words.every(function(w){return t.indexOf(w)>=0;});}
+return true;}
+function when(x){var p=new Date(x.published);
+if(x.has_time)return stamp(x.published);
+var s=day(p,'America/New_York'),f=new Date(x.first_seen);
+return day(f,'America/New_York')===s?s+' \u00b7 first seen here '+clock(f):s;}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}}
+function written(){
+var ch=$('fch').value,pa=$('fpa').value,words=$('fq').value.toLowerCase().split(/\s+/).filter(Boolean);
+var rows=W.filter(function(x){return match(x,ch,pa,words);});
+var ul=$('wlist');clear(ul);
+rows.slice(0,shown).forEach(function(x){
+var isNew=known&&!known[x.id],li=el('li',isNew?'new':''),by=el('div','by');
+by.appendChild(el('span','who',who(x)));by.appendChild(el('span','muted',x.chamber));by.appendChild(el('span','muted',when(x)));
+if(isNew)by.appendChild(el('span','tag','new'));
+li.appendChild(by);li.appendChild(link(x.link,x.title,'ttl'));
+if(x.text)li.appendChild(el('p','txt',x.text));
+li.appendChild(el('p','small muted','From '+host(x.link)+' ('+x.via+')'));
+xbutton(li,x);
+ul.appendChild(li);});
+$('wmore').hidden=rows.length<=shown;
+var c=$('wcount');
+c.textContent=(ch||pa||words.length?rows.length+' of '+W.length+' shown':W.length+' statements')+
+(total>W.length?' (the newest '+W.length+' of '+total+' from the last 7 days)':'');
+$('wnone').hidden=rows.length>0;
+$('wparty').textContent=tally(rows);
+}
+function coverage(c){
+if(!c)return;
+$('wcov').textContent='Reading the official sites of '+c.with_source+' of '+c.members+' members.';
+var box=$('wmiss'),ul=$('wmissl');clear(ul);
+(c.missing||[]).forEach(function(m){var li=el('li');li.appendChild(link(m.url,who(m)));ul.appendChild(li);});
+box.hidden=!(c.missing&&c.missing.length);
+$('wmisss').textContent='No readable press-release page found yet for '+(c.missing||[]).length+' members';
+}
+function statements(d){
+W=d.items||[];total=d.total_in_window||W.length;
+if(!known){known={};W.forEach(function(x){known[x.id]=1;});}
+written();coverage(d.coverage);
+if(d.generated)fresh($('wwhen'),d.generated,'Written statements last checked');
+}
+['fch','fpa','fq'].forEach(function(id){$(id).addEventListener('input',function(){shown=PAGE;written();});});
+$('ff').addEventListener('submit',function(e){e.preventDefault();});
+$('wmore').addEventListener('click',function(){shown+=PAGE;written();});
+
+
+/* ---------- counts by party ---------- */
+function tally(rows,pick){var c={Democrat:0,Republican:0,Independent:0},o=0;
+rows.forEach(function(r){var p=pick?pick(r):r.party;if(c.hasOwnProperty(p))c[p]++;else o++;});
+return 'By party: Democrats '+c.Democrat+' · Republicans '+c.Republican+' · Independents '+c.Independent+(o?' · other or none '+o:'')+'.';}
+
+/* ---------- X embeds (nothing loads from X before a click) ---------- */
+var XW=null,XQ=[];
+function xready(cb,fail){
+if(window.twttr&&window.twttr.widgets){cb(window.twttr);return;}
+XQ.push([cb,fail]);if(XW)return;
+XW=document.createElement('script');XW.src='https://platform.twitter.com/widgets.js';XW.async=true;
+XW.onload=function(){var go=function(){var q=XQ;XQ=[];q.forEach(function(p){p[0](window.twttr);});};
+if(window.twttr&&window.twttr.ready)window.twttr.ready(go);else go();};
+XW.onerror=function(){var q=XQ;XQ=[];XW=null;q.forEach(function(p){p[1]();});};
+document.head.appendChild(XW);}
+function xembed(box,make,gone){
+clear(box);var note=el('p','small muted','Loading from X…');box.appendChild(note);
+var slot=el('div');box.appendChild(slot);
+var late=setTimeout(function(){note.textContent='X has not shown anything yet. It may be blocked by your browser, or it may only show this to people signed in to X. Use the link to open it on X.';},12000);
+xready(function(t){make(t,slot).then(function(n){clearTimeout(late);
+if(n){note.textContent='';note.hidden=true;}else{note.textContent=gone;}},function(){clearTimeout(late);note.textContent=gone;});},
+function(){clearTimeout(late);note.textContent='Could not load X’s embed script. Use the link to open it on X.';});}
+function dark(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}
+var HANDLE=/^[A-Za-z0-9_]{1,15}$/,POSTID=/^[0-9]{5,25}$/;
+
+var XM=[],XBY={},XLIST=null;
+function xlabel(m){return who(m)+' · '+m.chamber;}
+function xshow(m){
+var box=$('xout'),head=$('xhead');clear(head);
+if(!m||!HANDLE.test(m.x||'')){head.textContent=m?'No official X account is on record for '+who(m)+'.':'Pick a member from the list first.';clear(box);return;}
+head.appendChild(document.createTextNode(who(m)+' · '));head.appendChild(link('https://x.com/'+m.x,'@'+m.x+' on X'));
+head.appendChild(document.createTextNode(' · handle from '+(m.from==='House Press Gallery'?'the House Press Gallery list':'the congress-legislators data')));
+xembed(box,function(t,slot){return t.widgets.createTimeline({sourceType:'profile',screenName:m.x},slot,{height:640,dnt:true,theme:dark(),chrome:'noheader nofooter'});},
+'X showed nothing for this account.');}
+function xmembers(d){
+XM=(d.members||[]).filter(function(m){return HANDLE.test(m.x||'');});XBY={};
+XM.forEach(function(m){XBY[m.id]=m;});
+$('xcount').textContent=XM.length+' of '+(d.members||[]).length+' members have an official X account on record. '+tally(XM);
+XLIST=d.house_list&&POSTID.test(d.house_list.id||'')?d.house_list:null;
+$('xlistrow').hidden=!XLIST;
+if(XLIST){var p=$('xlistsrc');clear(p);p.appendChild(document.createTextNode('A list kept by the House Press Gallery'+(XLIST.updated?' (its page was last updated '+XLIST.updated+')':'')+'. '));
+p.appendChild(link('https://x.com/i/lists/'+XLIST.id,'Open the list on X'));p.appendChild(document.createTextNode('. The Senate has no official list, so senators are one at a time above.'));}
+written();}
+$('xlistb').addEventListener('click',function(){if(!XLIST)return;
+xembed($('xlistout'),function(t,slot){return t.widgets.createTimeline({sourceType:'list',id:XLIST.id},slot,{height:640,dnt:true,theme:dark()});},'X showed nothing for this list.');});
+function xbutton(li,x){var m=XBY[x.member_id||x.id_member||'']||null;
+if(!m){for(var i=0;i<XM.length;i++){if(XM[i].name===x.name&&XM[i].state===x.state){m=XM[i];break;}}}
+if(!m)return;var b=el('button','sm','Load X posts');b.type='button';
+b.addEventListener('click',function(){xshow(m);$('xhead').scrollIntoView({behavior:'smooth',block:'center'});});
+var p=el('p','small');p.appendChild(b);li.appendChild(p);}
+
+/* ---------- remarks ---------- */
+var KIND={tv:'TV interview',townhall:'town hall',cspan:'C-SPAN'};
+function remarks(d){
+var rows=d.items||[],ul=$('rlist');clear(ul);
+rows.forEach(function(x){var li=el('li'),by=el('div','by');
+by.appendChild(el('span','who',who(x)));by.appendChild(el('span','tag','remarks'));
+by.appendChild(el('span','tag k',(KIND[x.kind]||x.kind)+(x.format?' · '+x.format:'')));
+by.appendChild(el('span','muted',x.date_text||(x.date?day(new Date(x.date+'T12:00:00Z'),'UTC'):'')));
+li.appendChild(by);li.appendChild(link(x.link,x.title,'ttl'));
+if(x.quote)li.appendChild(el('p','q','“'+x.quote+'”'));
+if(x.source)li.appendChild(el('p','small muted',x.source));
+ul.appendChild(li);});
+$('rnone').hidden=rows.length>0;
+$('rcount').textContent=rows.length?rows.length+' remarks. '+tally(rows):'';
+var th=rows.filter(function(x){return x.kind==='townhall';});
+function fmt(f){return tally(th.filter(function(x){return x.format===f;})).replace('By party: ','');}
+$('rtown').textContent=th.length?'Town halls listed here, in person: '+fmt('in person')+' By telephone: '+fmt('telephone')+' Counted as found, not complete.':'';
+var nb=$('rnot');clear(nb);(d.not_covered||[]).forEach(function(t){nb.appendChild(el('li','',t));});
+$('rnotbox').hidden=!(d.not_covered&&d.not_covered.length);
+if(d.generated)fresh($('rwhen'),d.generated,'Remarks last checked');}
+
+/* ---------- reported ---------- */
+var PGEN=null;
+function reported(d){
+if(d.generated&&d.generated===PGEN)return;PGEN=d.generated||null;
+var rows=(d.items||[]).filter(function(x){return POSTID.test(x.id||'')&&HANDLE.test(x.reporter||'');}),ul=$('plist');clear(ul);
+rows.forEach(function(x){var li=el('li'),by=el('div','by'),url='https://x.com/'+x.reporter+'/status/'+x.id;
+by.appendChild(el('span','who',who(x)));by.appendChild(el('span','muted',stamp(x.time)));
+li.appendChild(by);var p=el('p','small');p.appendChild(document.createTextNode('Posted by '));p.appendChild(link(url,'@'+x.reporter+' on X'));
+li.appendChild(p);li.dataset.id=x.id;
+var box=el('div','xbox');li.appendChild(box);
+ul.appendChild(li);});
+(function(){var lis=ul.children,i;if(!('IntersectionObserver' in window)){for(i=0;i<lis.length&&i<20;i++)oload(lis[i]);return;}if(!OBS)OBS=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){OBS.unobserve(e.target);oload(e.target);}});},{rootMargin:'500px 0px'});for(i=0;i<lis.length;i++)OBS.observe(lis[i]);})();
+$('pnone').hidden=rows.length>0;
+$('pcount').textContent=rows.length?rows.length+' posts. '+tally(rows)+' Found in our reading, not complete.':'';
+if(d.generated)fresh($('pwhen'),d.generated,'These posts last checked');}
+
+/* ---------- members' own posts: listed at once, loaded from X after ONE click, as they scroll into view ---------- */
+var OGEN=null,OGO=true,OBS=null;
+function oload(li){if(li.dataset.on)return;li.dataset.on='1';var id=li.dataset.id;
+xembed(li.lastChild,function(t,slot){return t.widgets.createTweet(id,slot,{dnt:true,theme:dark(),conversation:'none'});},'This post is not available on X any more.');}
+function owatch(){var lis=$('olist').children,i;
+if(!('IntersectionObserver' in window)){for(i=0;i<lis.length&&i<20;i++)oload(lis[i]);return;}
+if(!OBS)OBS=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){OBS.unobserve(e.target);oload(e.target);}});},{rootMargin:'500px 0px'});
+for(i=0;i<lis.length;i++)OBS.observe(lis[i]);}
+function own(d){
+if(d.generated&&d.generated===OGEN)return;OGEN=d.generated||null;
+var rows=(d.items||[]).filter(function(x){return POSTID.test(x.id||'')&&HANDLE.test(x.handle||'');}),ul=$('olist');clear(ul);
+rows.forEach(function(x){var li=el('li'),by=el('div','by');li.dataset.id=x.id;
+by.appendChild(el('span','who',who(x)));by.appendChild(el('span','tag k','own post'));by.appendChild(el('span','muted',stamp(x.time)));
+li.appendChild(by);var p=el('p','small');p.appendChild(link('https://x.com/'+x.handle+'/status/'+x.id,'@'+x.handle+' on X'));li.appendChild(p);
+li.appendChild(el('div','xbox'));ul.appendChild(li);});
+$('onone').hidden=rows.length>0;
+$('ocount').textContent=rows.length?rows.length+' posts. '+tally(rows)+' Found in our reading, not complete.':'';
+if(d.generated)fresh($('owhen'),d.generated,'Posts last checked');
+if(OGO)owatch();}
+$('olist').className='plain feed on';
+
+function pollNext(){get('data/own.json',own);get('data/x.json',xmembers);get('data/remarks.json',remarks);get('data/reported.json',reported);}
+
+function poll(){get('data/video.json',video);get('data/statements.json',statements);}
+poll();pollNext();setInterval(poll,POLL);setInterval(pollNext,POLL*10);
+setInterval(function(){if(!document.hidden){caption();upnext();}},300000);
+})();</script>
+</body>
+</html>
