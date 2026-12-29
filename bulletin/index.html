@@ -52,6 +52,7 @@
   .list > div:first-child { border-top:0; }
   .ahead h3 { font:600 15px var(--sans); color:var(--text); margin:12px 0 8px; } .days { display:grid; grid-auto-flow:column; grid-auto-columns:200px; gap:12px; overflow-x:auto; padding-bottom:10px; margin-bottom:10px; scrollbar-width:thin; }
   .days > div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.35; } .days > div > b { display:block; font:600 14px var(--sans); color:var(--gold); margin-bottom:5px; }
+  .hot { margin-bottom:26px; } .hot > div { padding:10px 0; border-bottom:1px solid var(--line); } .hot > div > b { font:600 15px var(--sans); color:var(--gold); margin-right:8px; } .hot .story { display:block; margin-top:3px; } .hot > p { margin:10px 0 0; }
   .slow { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px 20px; margin-bottom:26px; font-size:21px; line-height:1.35; }
   .slow .story { display:block; margin-top:8px; }
 
@@ -148,7 +149,7 @@ const $ = id => document.getElementById(id);
 // Headlines and dates come live from our news-bulletin Worker: every outlet's last day when the page opens, then what's new every two minutes.
 // Only these outlets: agencies (g), and press whose terms we've checked. One request per name, which also brings the longer names that contain it (SEC brings "SEC 8-K filings").
 const FEED = "https://news-bulletin.caa-research.workers.dev/api/v1/", AGENCY = ["Federal Reserve", "BEA", "BLS", "SEC", "White House", "USGS significant quakes", "ECB", "GDACS disasters", "Bank of England", "BLS jobs report", "SEC 8-K filings"];
-const PRESS = ["BBC", "TechCrunch", "STAT", "Virginia Mercury", "The Hill", "Defense News", "Loudoun Times-Mirror", "Quanta"], ASKFOR = [...AGENCY.slice(0, 9), ...PRESS];
+const PRESS = ["BBC", "TechCrunch", "STAT", "Virginia Mercury", "The Hill", "Defense News", "Loudoun Times-Mirror", "Quanta", "DW", "Kyiv Independent"], ASKFOR = [...AGENCY.slice(0, 9), ...PRESS];
 const NAME = { "USGS significant quakes": "USGS", "GDACS disasters": "GDACS", "BLS jobs report": "BLS", "SEC 8-K filings": "SEC filings" };
 const SHORT = { "Defense / national security": "Defense", "Culture / entertainment": "Culture", "Cyber / security": "Cyber", "Local / NoVA & DC": "Virginia", "Politics / policy": "Politics", "Science / health": "Science and health", "Tech / AI": "Technology", "Markets / economy": "Economy", "Career / jobs": "Careers", Other: "General" };
 let now = new Date(), N = [];
@@ -350,17 +351,23 @@ const cityNav = el("span"); cityNav.id = "cityNav";
     q.disabled = near.disabled = false; route();
   }).catch(() => { say.textContent = "Local news didn't load. Reload the page to try again."; }); };
 }
-let trouble = false, dates = [], topBox = el("div", "top"), secBox = el("div", "secs"); const links = el("span"); links.id = "secNav"; topBox.hidden = secBox.hidden = true;
+let trouble = false, dates = [], hot = [], topBox = el("div", "top"), secBox = el("div", "secs"); const links = el("span"); links.id = "secNav"; topBox.hidden = secBox.hidden = true;
 $("app").append(topBox, markets, secBox); toPercents(document.querySelector(".wide")); $("jump").append(links);  // the markets table stays put: moving it would reload it
 const dateCard = d => { const t = d.at ? new Date(d.at) : new Date(d.day + "T12:00"), a = link({ h: d.event, u: d.url }); return el("div", "", el("b", "", t.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })), a, el("div", "by", el("b", "", d.source), d.at ? " · " + clock(t) : "")); };
+// Trending now: subjects that three or more of the outlets our Worker reads wrote about in the last half hour, each with our newest headline on it from the last six hours. A subject we have no recent headline on is left out.
+function trending(shown) {
+  const used = new Set(), rows = hot.map(t => { const l = N.filter(n => n.m.includes(t.name) && now - at(n) < 6 * 3600000 && n.o !== "SEC filings" && !used.has(n)), n = l.find(x => !shown.has(x)) || l[0]; if (!n) return null; used.add(n);
+    return el("div", "", el("b", "", t.name.replace(" / ", " and ")), el("span", "by", t.sources + " outlets"), link(n), by(n)); }).filter(Boolean).slice(0, 5);
+  return rows.length ? el("section", "hot", el("h2", "", "Trending now"), ...rows, el("p", "by", "What several outlets wrote about in the last half hour.")) : null;
+}
 function front() {
   const official = N.filter(n => n.g && n.o !== "SEC filings"), press = N.filter(n => !n.g), slow = press.find(n => (n.o === "Quanta" || n.o === "STAT") && !/^opinion/i.test(n.h)), rest = press.filter(n => n !== slow), top = rest.findIndex(n => !/^opinion/i.test(n.h)); if (top > 0) rest.unshift(...rest.splice(top, 1));  // an opinion piece doesn't lead
   const shown = new Set([slow, ...rest.slice(0, 9)]);
   const SECS = [...new Set(press.map(n => n.s))].map(s => [s, press.filter(n => n.s === s && !shown.has(n))]).filter(s => s[1].length).sort((x, y) => (x[0] === "General") - (y[0] === "General") || y[1].length - x[1].length);
   const ahead = dates.filter(d => (d.at ? Date.parse(d.at) + 3600000 : Date.parse(d.day + "T23:59")) > Date.now());
   topBox.replaceChildren(el("div", "", ...(rest.length ? [el("h2", "", "Latest"), link(rest[0], "lead"), by(rest[0]), el("div", "next", ...rest.slice(1, 9).map(item))] : [])),
-    el("div", "side", slow && el("div", "slow", el("h2", "", "Science corner"), link(slow), by(slow)), official.length ? block("From the agencies", official, 5) : null));
-  const strip = markets.querySelector(".ahead"); strip.hidden = !ahead.length; strip.replaceChildren(el("h3", "", "Coming up"), el("div", "days", ...ahead.slice(0, 10).map(dateCard)));
+    el("div", "side", slow && el("div", "slow", el("h2", "", "Science corner"), link(slow), by(slow)), trending(shown), official.length ? block("From the agencies", official, 5) : null));
+  const strip = markets.querySelector(".ahead"); strip.hidden = !ahead.length; strip.replaceChildren(el("h3", "", "Coming up"), el("div", "days", ...ahead.slice(0, 16).map(dateCard)));
   secBox.replaceChildren(...SECS.map(([s, l]) => block(s, l, 5))); topBox.hidden = !N.length; secBox.hidden = !SECS.length;
   links.replaceChildren(...["Markets", ...SECS.map(s => s[0])].map(s => { const a = el("a", "", s); a.href = "#s-" + s.replace(/\W+/g, "-"); return a; }));
   $("srcs").textContent = N.length ? "Sources: " + [...new Set(N.map(n => n.o))].sort().join(", ") + "." : "";
@@ -369,15 +376,16 @@ const have = new Map(), need = new Set(ASKFOR); let updated = 0, datesAt = 0, bu
 const feed = async p => { const r = await fetch(FEED + p, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
 function take(d) {
   for (const n of d.news) if ((AGENCY.includes(n.outlet) || PRESS.includes(n.outlet)) && /^https?:/.test(n.url) && Date.parse(n.posted_at) < Date.now() + 3600000)
-    have.set(n.url, { h: n.text.replace(/\s+/g, " ").trim(), u: n.url, o: NAME[n.outlet] || n.outlet, t: n.posted_at, s: SHORT[n.category] || n.category, g: AGENCY.includes(n.outlet) });
+    have.set(n.url, { h: n.text.replace(/\s+/g, " ").trim(), u: n.url, o: NAME[n.outlet] || n.outlet, t: n.posted_at, s: SHORT[n.category] || n.category, g: AGENCY.includes(n.outlet), m: n.moves || [] });
 }
 async function refresh() {
   if (busy) return; busy = true;
   try {
     const first = [...need], jobs = first.map(o => feed("news?all=1&limit=1000&outlet=" + encodeURIComponent(o)).then(d => { take(d); need.delete(o); return d.updated; }));
     if (updated) jobs.push(feed("news?all=1&limit=1000&since=" + (updated - 180)).then(d => { take(d); return d.updated; }));  // three minutes of overlap, so nothing falls between two looks
+    const trend = feed("spikes").then(d => { hot = (d.spikes || []).filter(t => t.name && t.sources > 2); }).catch(() => { hot = []; });
     if (Date.now() - datesAt > 1800000) feed("calendar").then(d => { dates = (d.official || []).filter(x => /^https?:/.test(x.url)); datesAt = Date.now(); draw(); }).catch(() => {});
-    const done = (await Promise.allSettled(jobs)).filter(x => x.status === "fulfilled").map(x => x.value); trouble = !done.length;
+    const all = await Promise.allSettled(jobs); await trend; const done = all.filter(x => x.status === "fulfilled").map(x => x.value); trouble = !done.length;
     if (done.length) { updated = Math.min(...done); now = new Date(updated * 1000); }
     const seen = new Set(), old = Date.now() - 3 * 86400000; N = [...have.values()].filter(n => Date.parse(n.t) > old).sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).filter(n => !seen.has(n.o + n.h) && seen.add(n.o + n.h));  // the same headline: its newest copy
     draw();
