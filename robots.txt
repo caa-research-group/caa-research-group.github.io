@@ -1,0 +1,14 @@
+# Pages carry their own noindex tag, so search engines must be able to open them. Images, videos and data files
+# can't carry one, so search engines are asked to leave those alone here.
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Baiduspider
+User-agent: Slurp
+Disallow: /*.jpg
+Disallow: /*.png
+Disallow: /*.mp4
+Disallow: /*.json
