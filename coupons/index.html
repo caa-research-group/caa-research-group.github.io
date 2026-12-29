@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-rEEro/qWza4K26C4nwkebqsBivt39yVUaN7lTZM6zh0='; script-src 'sha256-0/Tf0bIJNFCPe0aeT18iqd6d8sJsMqtaCH/dLHMUgyM=' 'sha256-aJhs9JUH8StoLNkMGcinPe0v6Pg+2iQ+BwXR4Yi2Ix0='; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-rEEro/qWza4K26C4nwkebqsBivt39yVUaN7lTZM6zh0='; script-src 'sha256-0/Tf0bIJNFCPe0aeT18iqd6d8sJsMqtaCH/dLHMUgyM=' 'sha256-7en3DkCPzRQTZjnNrpGCPDa01vLHi7XGIhTOAaHdEj8='; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
@@ -273,7 +273,7 @@ if(chosen[c.n]!=null&&c.shops[chosen[c.n]])return c.shops[chosen[c.n]];
 if(!near)return c.shops[0];
 return c.shops.slice().sort(function(a,b){return far(a)-far(b);})[0];
 }
-function open(x,p){var a=x.s||p.s,b=x.e||p.e;return !b||b>=TODAY;}
+function open(x,p){var b=x.e||p.e||p.f;return !b||b>=TODAY;}
 function setLive(){
 live=S.chains.map(function(c){
 var p=shopOf(c),b=near&&near.by[c.i],dist=near?far(p):null,ok=!near||(b?b.m<=near.r:c.i==null&&dist<=25);
