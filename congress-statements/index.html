@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ouSV27Pp2S947tAlTKmYHiIuIbnXLo4USPtHajICXlg='; script-src 'sha256-1n4JF8wNEtdH+KPrZZd1qqA4TLFft1gXDyrNraB7H+o=' https://platform.twitter.com; img-src data:; connect-src 'self' https://site-counter.caa-research.workers.dev https://caa-research-group.org https://congress-statements.caa-research.workers.dev; frame-src https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-CihzVpoGilQsrsDziUVzOOvDxJ58A7T1sA1GApa0800='; script-src 'sha256-1n4JF8wNEtdH+KPrZZd1qqA4TLFft1gXDyrNraB7H+o=' https://platform.twitter.com; img-src data:; connect-src 'self' https://site-counter.caa-research.workers.dev https://caa-research-group.org https://congress-statements.caa-research.workers.dev; frame-src https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
@@ -80,16 +80,21 @@ h2{font-size:1.25rem;border-bottom:0;border-top:1px solid var(--fg);padding:10px
 .q{font-family:var(--hf);border-left-color:var(--accent)}
 .tag{border-radius:2px}
 #wlist{max-height:min(560px,70vh);overflow:auto;padding-right:4px}
-/* Look A, deep single color. Approved 2026-12-29. Added after the page's own CSS. */
+/* Look A in dark shiny gold. Approved 2026-12-29. Added after the page's own CSS. */
 /* look A */
-:root{--bg:#231a45;--card:#30255c;--fg:#f3efff;--muted:#c3b8e6;--line:#4a3c80;--accent:#b9a2ff;--on:#1a1035;--soft:#3f3275;--warn:#ffbd7d;--sp:#7fe0ae;--sr:#a9c6ff;--sq:#d3bfff;--so:#ccd4e0;--sn:#ffbd7d;--ip:#d8c6ff}
-@media (prefers-color-scheme:dark){:root{--bg:#17112e;--card:#221a42;--fg:#efeaff;--muted:#b8add9;--line:#3b3066;--accent:#b9a2ff;--on:#1a1035;--soft:#2f2558;--warn:#ffbd7d;--sp:#7fe0ae;--sr:#a9c6ff;--sq:#d3bfff;--so:#ccd4e0;--sn:#ffbd7d;--ip:#d8c6ff}}
+:root{--bg:#c9982a;--card:#dcb24c;--fg:#1a1000;--muted:#2c1d00;--line:#7f5b10;--accent:#361700;--on:#fff3cf;--soft:#d1a139;--warn:#450a00;--sp:#04260f;--sr:#0c2048;--sq:#32135f;--so:#1d242e;--sn:#450a00;--ip:#32135f;--pg:linear-gradient(118deg,#b5831a,#c9982a 24%,#eccb68 44%,#d3a334 57%,#bf8d20 80%,#b5831a);--cd:linear-gradient(160deg,#e6c260,#d6aa40);--ed:linear-gradient(118deg,#7a5507,#fbe9a6 45%,#80590a);--hd:linear-gradient(118deg,#1c1100,#1c1100);--pl:linear-gradient(118deg,#4a2700,#6b3d00 45%,#3d1f00)}
+@media (prefers-color-scheme:dark){:root{--bg:#3a2a07;--card:#2f2106;--fg:#fff8e2;--muted:#ecdcab;--line:#8a6a1f;--accent:#ffda6e;--on:#221700;--soft:#46330a;--warn:#ffd0c3;--sp:#93ecbf;--sr:#dbe7ff;--sq:#eee5ff;--so:#e2e5ea;--sn:#ffd0c3;--ip:#eee5ff;--pg:linear-gradient(118deg,#1f1502,#4a3507 28%,#735610 46%,#573f0a 60%,#1c1301);--cd:linear-gradient(160deg,#3b2a08,#241902);--ed:linear-gradient(118deg,#7a5a14,#ffe28a 45%,#8a6618);--hd:linear-gradient(100deg,#f2c95a,#fff6cf 45%,#f6d470 70%,#f2c95a);--pl:linear-gradient(118deg,#e0ac3a,#fff0b0 48%,#e6b745)}}
 :root{--hf:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--rad:14px}
 body{border-top:0;font-size:16px}
 h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em}h2{font-weight:800;border-top-color:var(--line)}.ttl{font-weight:650}.tag{border-radius:99px}
 button,form input,form select,.xrow input{border-radius:99px;padding:7px 15px}ul.next button{border-radius:0}button.sm{padding:3px 11px}button.play{font-weight:750}
 
 input::placeholder{color:var(--muted);opacity:1}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--pg)}
+nav.jump a,.side,ul.rows li,ul.feed li{border:1px solid transparent;background-color:var(--card);background-image:var(--cd),var(--ed);background-origin:border-box;background-clip:padding-box,border-box}
+h1{background:var(--hd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content}
+button.play{background:var(--pl)}
+@media print,(forced-colors:active){h1{background:none;-webkit-text-fill-color:currentColor}}
 </style>
 </head>
 <body>
