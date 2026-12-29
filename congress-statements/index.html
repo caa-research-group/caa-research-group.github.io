@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-W8TLYO2soPSi+uQOhGacOHQ53TH0QsHRT3Nn6jCtirQ='; script-src 'sha256-1n4JF8wNEtdH+KPrZZd1qqA4TLFft1gXDyrNraB7H+o=' https://platform.twitter.com; img-src data:; connect-src 'self' https://site-counter.caa-research.workers.dev https://caa-research-group.org https://congress-statements.caa-research.workers.dev; frame-src https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ouSV27Pp2S947tAlTKmYHiIuIbnXLo4USPtHajICXlg='; script-src 'sha256-1n4JF8wNEtdH+KPrZZd1qqA4TLFft1gXDyrNraB7H+o=' https://platform.twitter.com; img-src data:; connect-src 'self' https://site-counter.caa-research.workers.dev https://caa-research-group.org https://congress-statements.caa-research.workers.dev; frame-src https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
@@ -80,6 +80,16 @@ h2{font-size:1.25rem;border-bottom:0;border-top:1px solid var(--fg);padding:10px
 .q{font-family:var(--hf);border-left-color:var(--accent)}
 .tag{border-radius:2px}
 #wlist{max-height:min(560px,70vh);overflow:auto;padding-right:4px}
+/* Look A, deep single color. Approved 2026-12-29. Added after the page's own CSS. */
+/* look A */
+:root{--bg:#231a45;--card:#30255c;--fg:#f3efff;--muted:#c3b8e6;--line:#4a3c80;--accent:#b9a2ff;--on:#1a1035;--soft:#3f3275;--warn:#ffbd7d;--sp:#7fe0ae;--sr:#a9c6ff;--sq:#d3bfff;--so:#ccd4e0;--sn:#ffbd7d;--ip:#d8c6ff}
+@media (prefers-color-scheme:dark){:root{--bg:#17112e;--card:#221a42;--fg:#efeaff;--muted:#b8add9;--line:#3b3066;--accent:#b9a2ff;--on:#1a1035;--soft:#2f2558;--warn:#ffbd7d;--sp:#7fe0ae;--sr:#a9c6ff;--sq:#d3bfff;--so:#ccd4e0;--sn:#ffbd7d;--ip:#d8c6ff}}
+:root{--hf:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--rad:14px}
+body{border-top:0;font-size:16px}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em}h2{font-weight:800;border-top-color:var(--line)}.ttl{font-weight:650}.tag{border-radius:99px}
+button,form input,form select,.xrow input{border-radius:99px;padding:7px 15px}ul.next button{border-radius:0}button.sm{padding:3px 11px}button.play{font-weight:750}
+
+input::placeholder{color:var(--muted);opacity:1}
 </style>
 </head>
 <body>
