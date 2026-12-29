@@ -57,13 +57,17 @@
 
   .local { padding:26px 0 34px; } .local h2 { font-size:28px; }
   .pick { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 12px; font:15px var(--sans); }
-  .pick select, .pick input, .pick button { font:15px var(--sans); padding:10px 14px; border:1px solid var(--line); border-radius:22px; background:var(--card); min-width:0; }
-  .pick select { flex:1 1 180px; max-width:260px; cursor:pointer; } .pick select:disabled { opacity:.5; cursor:default; }
-  .pick button { cursor:pointer; } .pick button:hover, .pick select:enabled:hover { border-color:var(--gold); }
+  .pick input, .pick button { font:15px var(--sans); padding:10px 14px; border:1px solid var(--line); border-radius:22px; background:var(--card); min-width:0; }
+  .pick button { cursor:pointer; } .pick button:hover { border-color:var(--gold); }
   .town { position:relative; flex:1 1 220px; max-width:300px; } .town input { width:100%; } .town input::placeholder { color:var(--muted); opacity:1; }
   #hits { position:absolute; z-index:5; left:0; right:0; top:calc(100% + 4px); margin:0; padding:6px; list-style:none; background:var(--card); border:1px solid var(--line); border-radius:14px; max-height:340px; overflow-y:auto; box-shadow:0 10px 26px #0003; }
   #hits li { padding:7px 10px; border-radius:9px; cursor:pointer; } #hits li[aria-selected=true] { background:var(--line); } #hits small { display:block; color:var(--muted); font-size:13px; }
-  .heads { columns:3 300px; column-gap:40px; column-rule:1px solid var(--line); margin-top:14px; } .heads > div { break-inside:avoid; padding:11px 0 12px; border-top:1px solid var(--line); font-size:17px; line-height:1.4; }
+  .crumbs { font:16px var(--sans); margin:16px 0 2px; display:flex; flex-wrap:wrap; gap:2px 9px; } .crumbs a { text-decoration:none; } .crumbs a:hover { text-decoration:underline; } .crumbs i { color:var(--muted); font-style:normal; } .crumbs b { font-weight:600; }
+  .places { columns:5 170px; column-gap:28px; margin-top:16px; font-size:17px; line-height:1.35; }
+  .places a { display:block; padding:4px 0; text-decoration:none; break-inside:avoid; overflow-wrap:anywhere; } .places a:hover { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .places h3 { font:600 14px var(--sans); color:var(--text); margin:20px 0 4px; padding-bottom:5px; border-bottom:1px solid var(--line); break-after:avoid; } .places h3:first-child { margin-top:0; }
+  .city > h2, .pick[hidden] { display:none; } .city h2 { font-size:20px; } .city { padding-top:12px; } .city .top { padding-top:20px; } .city .secs:empty { display:none; } .city .one { grid-template-columns:minmax(0,1fr); } #cityNav { display:contents; }
+  .city .about { border-top:1px solid var(--line); padding-top:16px; margin-top:8px; }
   .about a { color:inherit; } .about button { font:inherit; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
 
   .markets { border-top:1px solid var(--line); padding:26px 0 34px; }
@@ -93,7 +97,7 @@
     .perf { display:grid; grid-template-columns:76px minmax(0,1fr); padding:8px 2px 6px 10px; }
     .names { display:block; padding-top:37px; font:600 13px/34.2px var(--sans); }
     .tools input { max-width:none; flex-basis:100%; }
-    .pick select, .town { max-width:none; flex-basis:100%; }
+    .town { max-width:none; flex-basis:200px; } .places { columns:2; column-gap:20px; }
     .tools nav { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } .tools nav a { flex:none; }
     .row { grid-template-columns:auto 1fr; gap:2px 10px; } .row .story { grid-column:1/-1; grid-row:1; }
   }
@@ -106,7 +110,7 @@
 <body>
 <div class="page">
   <header class="mast">
-    <div><a href="https://caa-research-group.org/">← CAA Research Group</a><h1>News bulletin</h1><p class="hello" id="hello"></p></div>
+    <div><a href="https://caa-research-group.org/">← CAA Research Group</a><h1 id="name">News bulletin</h1><p class="hello" id="hello"></p></div>
     <button id="lamp" type="button">
       <svg viewBox="0 0 214 150" aria-hidden="true">
         <defs><radialGradient id="g"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
@@ -161,17 +165,75 @@ names.setAttribute("aria-hidden", "true");
 perf.append(names, el("div", "wide", table));
 const markets = el("section", "markets", el("h2", "", "Markets"), perf, el("div", "perfnote", el("span", "", "Gain or loss today and over the past week, month, six months and year.", el("span", "swipe", " Swipe the table for prices and longer spans. Data by ", tv)))); markets.id = "s-Markets";
 // (the markets section is attached here, so its table can be scrolled to the percentages)
+// TOPICS START. Which topic a local story belongs to. First the outlet's own labels (feed categories and the sections in the web address), then the
+// headline's words. No match gives "", and the page puts those under "More from <city>". Checked by topics_check.mjs, next to this file.
+// In the lists: "word" is that whole word, "stem*" any word starting so, "~x" anywhere (Chinese, Japanese, Korean, Arabic, Thai).
+const LABEL = [ // order matters: the first topic that matches wins
+  ["obits", "obit* death-notices death-notice deaths necrolog* avis-de-deces todesanzeigen trauer rouwberichten dodsfall dodsannonser nekrolog* funeral funerals"],
+  ["opinion", "opinion* editorial editorials editoriales editoriaux op-ed letters letters-to-the-editor letter-to-the-editor column columns columnist* columna columnas columnistas colunistas viewpoint* commentary perspective* tribune tribunes chroniques kommentar* meinung ledare debatt insandare leder leserbrief* opinie opinioni мнени* felieton*"],
+  ["sports", "sport sports sporty sportnews deport* deportivo esport* esporte* futbol futebol football fussball fotball fotboll voetbal calcio soccer basketball baseball softball volleyball wrestling hockey ishockey handball handbal rugby cricket golf tennis athletics prep-sports high-school-sports cyclisme ciclismo спорт* футбол* хоккей sportowe pilka-nozna ~スポーツ ~体育 ~스포츠 ~رياض"],
+  ["weather", "weather forecast forecasts clima tiempo el-tiempo previsao-do-tempo meteo wetter weer vader vaer vaeret pogoda погода environment environmental environnement umwelt medio-ambiente medioambiente meio-ambiente ambiente miljo klima climate climat conservation wildlife эколог* ekolog* ~天気 ~氣象 ~طقس"],
+  ["crime", "crime crimes police policing public-safety cops courts court courts-and-crime crime-and-courts police-and-courts police-courts police-fire police-blotter judiciary jail sheriff fire-rescue sucesos policiaca policiaco policial policiales policia seguridad justicia judicial cronica-negra nota-roja cronica nera cronaca-nera faits-divers justice polizei blaulicht polizeibericht feuerwehr polis brott blaljus krim* kriminal* politie 112 криминал* происшеств* полиц* чп кримінал* надзвичайн* wypadki kronika-policyjna kryminal* judeti ~事件 ~事故 ~사건 ~حوادث incidents blotter"],
+  ["politics", "politics politic politics-policy gov-politics government local-government city-government government-news state-politics election elections congress legislature city-council city-hall county-commission council policy governance politica politico politicas politique politik politiek polityka politika политик* політик* gobierno governo elecciones eleicoes elections-municipales ayuntamiento prefeitura municipio samosprava samorzad kommunalpolitik kommunpolitik gemeinderat gemeente выбор* власть влада ~政治 ~행정 ~سياس"],
+  ["schools", "education schools school school-news school-board k-12 higher-education college colleges campus university universities educacion educacao ensino escuela* universidad* universidade* enseignement ecole* bildung schule* schule-und-bildung onderwijs utbildning skola skole utdanning edukacja oswiata школ* образовани* освіт* istruzione scuola ~教育 ~교육 ~تعليم students student-life"],
+  ["health", "health health-care healthcare healthy-living wellness medical medicine hospital hospitals mental-health salud saude sante gesundheit gezondheid halsa helse zdrowie zdravi zdravotnictvi zdravlje sanita salute здоров* медицин* ~健康 ~医療 ~건강 ~صحة covid*"],
+  ["business", "business local-business business-news money finance economy economic-development jobs real-estate property-transfers development construction agriculture farm farming agribusiness agro agrocomercio agrocultivos agropecuari* economia economie economy-business negocios empresas empresa empleo wirtschaft immobilien landwirtschaft bedrijven naringsliv foretagande nyetableringar naeringsliv gospodarka biznes ekonomi* ekonomika privreda экономик* бизнес* економік* agriculture-news housing ~経済 ~经济 ~경제 ~اقتصاد"],
+  ["traffic", "traffic transportation transport transit roads road-closures commuting trafik trafikk verkehr verkeer trafico transito mobilidade movilidad mobilite transports transporte circulation viabilita komunikacja doprava транспорт* airport* ~交通 ~교통"],
+  ["culture", "arts art arts-entertainment arts-and-entertainment arts-culture a-e ae entertainment music film films movies movies-tv theater theatre books book-reviews culture food food-drink food-wine eat-drink dining restaurants lifestyle lifestyles life events event things-to-do calendar festival* cultura cultural culturales espectaculos entretenimiento entretenimento agenda ocio fiestas gastronomia variedades sociales loisirs sortir evenements kultur kultura kultur-freizeit freizeit veranstaltungen musik kino uit cultuur nojje kulttuuri spettacoli eventi культур* афиша history religion travel leisure ~文化 ~芸能 ~문화 ~ثقاف ~فن"],
+  ["nation", "nation nation-world world-nation nation-and-world national-news us-news u-s us-world world world-news international internacional internacionales internationales internazionale monde mundo inland ausland welt utrikes inrikes utenriks buitenland binnenland esteri donald-trump trump estados-unidos middle-east ukraine israel gaza iran china война війна в-мире ~国際 ~国内 ~국제 ~عالم ~دولي"],
+];
+const TITLE = [
+  ["obits", "obituary obituaries obit in-memoriam passes-away funeral-service* necrologie necrologia"],
+  ["opinion", "opinion op-ed editorial letter-to-the-editor letters-to-the-editor letter: column: commentary viewpoint kommentar leitartikel ledare insandare columna:"],
+  ["sports", "goalie goalies shutout touchdowns nhl's blackhawks basketball football soccer baseball softball volleyball hockey ishockey wrestling lacrosse rugby cricket golf tennis marathon nfl nba wnba nhl mlb mls ncaa ncaaw fifa uefa ufc playoff* quarterback* touchdown* linebacker* pitcher* inning* coach coaches coached tournament* championship* semifinal* quarterfinal* preseason postseason halftime overtime roster lineup* athlete* athletics olympic* wildcats bulldogs tigers eagles panthers hoops varsity teammate* scoreboard goalkeeper* striker midfielder* premier-league futbol futebol fussball fotboll fotball voetbal calcio liga campeonato torneo* torneio* entrenador* tecnico-do gol goles gols partido-de jugador* jogador* atleta* seleccion selecao copa trainer bundesliga regionalliga landesliga oberliga handball tabellen* sieg niederlage* joueur* match matchs ligue-1 ligue-2 entraineur* champion* tranare allsvenskan matchen seger forlust landslag* футбол* хокке* матч* чемпион* чемпіон* турнир* турнір* тренер* сборн* збірн* спортсмен* siatkar* pilkar* mecz* turniej* mistrz* ~サッカー ~野球 ~優勝 ~축구 ~야구 ~مباراة ~الدوري"],
+  ["crime", "police sheriff sheriff's deputies trooper troopers arrest arrests arrested murder* homicide* manslaughter shooting shootings shot-dead stabbing stabbed gunman gunshot* robbery robberies burglar* theft thefts stolen assault* kidnap* suspect suspects charged indicted indictment guilty sentenced sentencing convicted conviction prison jail jailed inmate* felony fraud scam scams embezzl* trafficking overdose* killed kills dies-after dead-after found-dead fatal fatally crash crashes wreck collision hit-and-run firefighter* fire fires blaze arson trial lawsuit lawsuits sues judge jury court attorney-general missing-person missing-woman missing-man missing-teen missing-child smuggl* bandits gunmen police-say policia policial policiais detenido* detenida* detienen detuvieron detencion arrestan arrestado* capturan capturado* preso presos presa prende prendeu suspeito* homicidio* asesin* asesinato* assassin* matan muere mueren murio muerto* muerta* muerte morre morrem morreu morto* fallece robo robos roubo* furto* asalt* balacera ataque-armado accidente* acidente* choque incendio* bomberos bombeiros narco* cartel carcel condenado* condenan juez trafico-de-drogas violencia secuestr* feminicid* gendarm* policier* interpelle* garde-a-vue meurtre* tues mort morts blesse* accident accidents incendie* pompiers proces condamne* prison-ferme tribunal cour-d-assises vol-de agression* polizei* festgenommen festnahme* unfall* verletzt* toter getotet mord* feuer* feuerwehr* raub* diebstahl einbrech* einbruch* betrug* gericht* angeklagt* messer* politie aangehouden gewond* dood ongeval aanrijding brandweer polis* gripen gripna misstankt* dod doda olycka trafikolycka brann bilbrand inbrott* atalad* domd doms atalas politiet dodsulykke pagrepet carabinieri arrestato arrestati incidente omicidio morto denunciat* rapina* furti полиц* поліц* задержа* затрима* убийств* вбивств* погиб* загину* дтп пожар* пожеж* суд суда суде осужд* мошенни* шахра* краж* уголовн* прокурат* policja policjan* wypad* pozar* zatrzyma* zgin* straz* politist* politia arestat* accident-rutier incendiu polit retinut policie nehod* ubojstv* uhicen* policaj* ~警察 ~逮捕 ~容疑 ~火災 ~死亡 ~事故 ~詐欺 ~경찰 ~구속 ~화재 ~شرطة ~الأمن ~حادث ~مقتل"],
+  ["weather", "weather forecast snow snowfall snowstorm blizzard storm storms nor'easter rain rainfall flood floods flooding tornado* hurricane* wildfire* drought heat-wave cold-front freeze freezing ice-storm winter-storm wind-advisory national-weather-service temperatures climate wildlife conservation pollution emissions earthquake* earthquakes nws lluvia* tormenta* clima pronostico frente-frio sequia inundacion* inundacoes chuva* temporal previsao-do-tempo calor frio terremoto sismo temblor meteo pluie* neige tempete* inondation* canicule vigilance-orange wetter* schnee* sturm* regen hochwasser* unwetter* glatteis sno snovader oväder ovader storm* smhi vaer* storing weer maltempo neve pioggia погод* погода снег* сніг* мороз* шторм* дожд* землетряс* pogoda snieg* burz* vreme vremea ninsor* cod-galben cod-portocaliu ~天気 ~台風 ~地震 ~大雪 ~태풍 ~날씨 ~지진 ~طقس ~أمطار ~زلزال"],
+  ["politics", "mayor mayors council councilman councilwoman councilmember* councilor* commissioner commissioners supervisors governor gov legislature legislator* legislative lawmaker* senate senator* sen congress congressman congresswoman congressional representative rep republican* democrat* gop election elections ballot* voter voters vote votes campaign referendum ordinance zoning city-hall city-manager town-board select-board selectmen alderman aldermen county-board tax-levy budget president white-house minister ministers parliament mp mps party lok-sabha bjp chief-minister apc pdp tinubu alcalde* alcaldesa gobernador* gobierno diputad* senador* congreso presidente presidenta ministro ministra elecciones ayuntamiento cabildo regidor* partido prefeito prefeita prefeitura vereador* camara-municipal governador* deputado* governo eleicoes maire maires mairie municipal* prefet prefete prefecture depute deputes senateur* gouvernement ministre president-de conseil-municipal conseil-departemental burgermeister* oberburgermeister* stadtrat* gemeinderat* landrat* kreistag landtag* bundestag* haushalt cdu csu spd afd grune* minister* wahl* burgemeester gemeenteraad wethouder* kommunen kommunalrad* kommunfullmaktige regionen regering* moderaterna socialdemokrat* ordforer* kommunestyre* sindaco sindaca giunta consiglio-comunale comune regione assessore мэр* мер мэрия губернатор* депутат* глава правительств* уряд* министр* міністр* президент* рада администраци* burmistrz* prezydent* wojt radni sejm* wybory primar primarul primaria consiliul gradonacelnik* nacelnik starosta zastupitel* primator* ~市長 ~知事 ~議会 ~選挙 ~市議 ~시장 ~의회 ~대통령 ~محافظ ~وزير ~رئيس primary-election*"],
+  ["schools", "school schools student students teacher teachers superintendent classroom* kindergarten preschool graduate graduates graduation university universities college colleges campus scholarship* tuition education academy escuela* colegio* alumno* estudiante* maestro* docente* universidad* unam becas educacion escola* aluno* professor* estudante* universidade* educacao enem ecole* lycee* eleves etudiant* universite* enseignant* rentree-scolaire schule* schuler* grundschule* gymnasium* lehrer* kita kitas universitat* hochschule* studierende* leerling* basisschool scholen skola* skolan elever larare forskola* skole* barnehage* scuola scuole studenti universita школ* учени* учител* студент* университет* університет* детсад* szkol* uczni* przedszkol* scoala elevi elevii ~学校 ~高校 ~大学 ~小学 ~학교 ~대학 ~مدرسة ~جامعة ~طلاب"],
+  ["health", "hospital hospitals health healthcare doctor doctors nurse nurses patient patients medical medicaid medicare clinic flu covid* vaccine* vaccin* cancer disease* outbreak measles mental-health opioid* surgery salud hospitales medico* paciente* vacuna* enfermedad* dengue saude vacina* hopital hopitaux chu sante malade* medecin* grippe klinik* krankenhaus* arzt arzte patienten gesundheit* ziekenhuis* huisarts sjukhus* vard varden vardcentral* sykehus* lege leger helse* ospedale ospedali sanita больниц* лікарн* врач* лікар* медик* вакцин* szpital* lekarz* zdrowi* spital* medici bolnic* nemocnic* ~病院 ~感染 ~医療 ~병원 ~مستشفى ~الصحة"],
+  ["traffic", "traffic road-closure* road-closed road-work roadwork highway interstate lane-closure* bridge-closed bridge-closure transit bus buses train trains rail railroad amtrak airport airports airline* flights parking detour commuter* carretera* autopista* transito metro-line autobus* trenes aeropuerto* rodovia* aeroporto* onibus transporte autoroute* sncf circulation travaux tramway* aeroport* autobahn* bundesstrasse* strassensperrung* sperrung* gesperrt* bahnstrecke* deutsche-bahn zugverkehr flughafen* snelweg* trein treinen wegwerkzaamheden e4 e6 e18 trafiken tagtrafik* flygplats* trafikkaos jernbane* autostrada* treni ferrovia* дорог* автобус* трамва* аэропорт* поезд* потяг* pociag* lotnisk* drum drumul autostrazi ~鉄道 ~空港 ~道路 ~バス ~지하철 ~مطار"],
+  ["business", "business businesses companies stores retailer* shop shops restaurant-closing layoffs economy economic jobs employer* hiring wages market markets bank banks stock stocks real-estate housing developer* development construction manufacturing factory plant-closing startup* investor* invest investment* sales tax-break farmer* farm farms crop crops agriculture tourism data-center data-centers warehouse grocery walmart amazon inflation tariff* empresa* empresari* economia economico* economica* comercio comerciantes inversion inversiones empleo* desempleo mercado* precio* precios ventas turismo agricultor* ganader* cosecha* productores investimento* emprego* vagas-de-emprego preco precos vendas agronegocio safra entreprise* economie* emploi* commerce* magasin* usine* licenciement* agriculteur* tourisme unternehmen* wirtschaft* firma firmen arbeitsplatz* insolvenz* geschaft* handel* landwirt* innenstadt supermarkt* bedrijf bedrijven winkel* economie boer boeren foretag* butik* konkurs* varsel jobb omsattning lantbruk* bedrift* butikk* arbeidsplass* azienda aziende impresa imprese lavoro negozi* commercio предприят* підприєм* бизнес* бізнес* экономик* економік* цены ціни завод* магазин* firma* firmy przedsieb* gospodar* sklep* rolni* inwestycj* compani* locuri-de-munca ~企業 ~経済 ~工場 ~기업 ~경제 ~اقتصاد ~أسعار"],
+  ["culture", "concert concerts music musician* band singer album festival festivals theater theatre play musical film films movie movies book books author artist artists arts gallery museum exhibit exhibition* parade holiday christmas new-year's new-year's-eve recipe* restaurant restaurants chef brewery church celebrate* celebration* anniversary history historic library concierto* musica cantante* festival* teatro cine pelicula* libro* escritor* artista* arte museo* exposicion* navidad navide* feria fiesta fiestas reyes-magos cabalgata* ano-nuevo carnaval cultura cultural show shows cantor* filme* livro* museu* natal reveillon exposicao igreja musique chanteu* theatre* spectacle* cinema livre livres musee* exposition* noel nouvel-an fete fetes patrimoine konzert* musik* theater* kino* buch* ausstellung* museum* weihnacht* silvester* neujahr* fasching* karneval* advent* kirche* kunst* boek* tentoonstelling* kerst* oud-en-nieuw vuurwerk konsert* teater* bok boken utstallning* julen julkonsert* nyar* julemarked* mostra mostre natale capodanno presepe libro libri концерт* музе* театр* выставк* виставк* фестивал* новогод* новоріч* рождеств* різдв* праздни* muzeum* koncert* wystaw* swiat* sylwest* teatr* craciun* colind* spectacol* vanoc* silvestr* izlozb* bozic* ~コンサート ~祭 ~美術 ~展 ~正月 ~축제 ~공연 ~مهرجان artwork*"],
+  ["nation", "trump biden vance white-house supreme-court pentagon u.s u.s. cuba israel* gaza iran* ukraine* russia* putin zelensky* china venezuela* nato estados-unidos ucrania rusia eeuu ucraina etats-unis russie usa украин* росси* сша ~米国 ~中国 ~미국 ~غزة ~إسرائيل ~إيران"],
+];
+const SUB = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i" };
+const plain = s => s.toLowerCase().replace(/[łøđßæœı]/g, c => SUB[c]).normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").replace(/[’‘]/g, "'");
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const compile = L => L.map(([t, words]) => {
+  const W = plain(words).split(" "), near = W.filter(w => w[0] !== "~").map(w => w.endsWith("*") ? esc(w.slice(0, -1)) + "[\\p{L}\\p{N}]*" : esc(w)).map(w => w.replace(/-/g, "[\\s\\-]+")), any = W.filter(w => w[0] === "~").map(w => esc(w.slice(1)));
+  return [t, new RegExp(`(?<![\\p{L}\\p{N}'])(?:${near.join("|")})(?![\\p{L}\\p{N}])` + (any.length ? "|" + any.join("|") : ""), "u")];
+});
+let L, T, SCORE;  // built on first use; a browser too old for them gets every story under "More"
+const slug = s => plain(s).replace(/&/g, " ").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+function topic(title, url, labels) {
+  if (!L) try { SCORE = new RegExp("(?<![\\d-])\\d{1,3}\\s?[-–:]\\s?\\d{1,3}(?![\\d-]| ?(?:pm|am|uhr|h\\b))"); T = compile(TITLE); L = compile(LABEL); } catch { L = T = []; SCORE = /$^/; }
+  let path = []; try { path = decodeURIComponent(new URL(url).pathname).split("/").slice(1, -1); } catch {}
+  const own = [...labels, ...path].map(slug).filter(x => x && x.length < 40);
+  let first = ""; // a label counts when it is the topic word itself, or starts or ends with it ("local-sports", "bangor-police-courts")
+  for (const [t, re] of L) if (own.some(o => { const m = re.exec(o); return m && (m.index === 0 || m.index + m[0].length === o.length); })) { first = t; break; }
+  if (first && first !== "nation") return first;
+  const h = plain(title); for (const [t, re] of T) if (re.test(h)) return first && t === "culture" ? first : t;
+  return first || (/ (beat|beats|defeat|defeats|win|wins|edge|edges|rout|routs|top|tops|past|over) /.test(h) && SCORE.test(h) ? "sports" : "");
+}
+// TOPICS END
+const TOPICS = { crime: "Public safety", politics: "Government", schools: "Schools", health: "Health", business: "Business", traffic: "Getting around", weather: "Weather and environment", sports: "Sports", culture: "Arts and community", opinion: "Opinion", nation: "Nation and world", obits: "Obituaries" };
+function title(name, line) {  // the top of the page: the bulletin's own name, or the city's
+  const h = new Date().getHours(), hi = h < 5 ? "Up late?" : h < 12 ? "Good morning." : h < 17 ? "Good afternoon." : "Good evening.";
+  $("name").textContent = name || "News bulletin"; document.title = (name ? name + " news" : "News bulletin") + " – CAA Research Group";
+  $("hello").textContent = hi + " " + (line || "Headlines from " + now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ", " + clock(now) + ".");
+}
 // Local news: country, state or region, city, then that city's own outlets. Places and headlines come from our local-news Worker.
 const LOCAL = "https://local-news.caa-research.workers.dev/", FAR = 100, KEEP = "local-news-place";
-const local = el("section", "local"); $("local").append(local); let openLocal;
+const local = el("section", "local"); $("local").append(local); let openLocal, route, city = null;  // city: the headlines of the city on screen
+const cityNav = el("span"); cityNav.id = "cityNav";
 {
   const make = (tag, props, ...kids) => { const e = el(tag, "", ...kids); for (const k in props) k in e ? e[k] = props[k] : e.setAttribute(k, props[k]); return e; };
   const get = async p => { const r = await fetch(LOCAL + p); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const drop = label => { const s = make("select", { disabled: true, "aria-label": label }); s.append(new Option(label, "")); return s; };
-  const cc = drop("Country"), reg = drop("State or region"), city = drop("City"), q = make("input", { type: "text", placeholder: "Or type your town", autocomplete: "off", spellcheck: false, role: "combobox", "aria-label": "Type your town", "aria-expanded": "false", "aria-controls": "hits", "aria-autocomplete": "list" });
+  const q = make("input", { type: "text", placeholder: "Type your town", autocomplete: "off", spellcheck: false, role: "combobox", "aria-label": "Type your town", "aria-expanded": "false", "aria-controls": "hits", "aria-autocomplete": "list" });
   const hitBox = make("ul", { id: "hits", hidden: true, role: "listbox", "aria-label": "Towns found" }), near = make("button", { type: "button", title: "Your location stays on this device." }, "Near me");
-  const say = make("div", { role: "status" }), heads = el("div", "heads"), more = make("button", { type: "button", hidden: true }), about = el("div", "by about"); say.className = "by"; more.className = "more";
-  local.append(el("h2", "", "Local news"), el("div", "pick", cc, reg, city, el("div", "town", q, hitBox), near), say, heads, more, about);
+  const crumbs = make("nav", { "aria-label": "Place" }), places = el("div", "places"), say = make("div", { role: "status" }), heads = el("div"), about = el("div", "by about"); say.className = "by"; crumbs.className = "crumbs";
+  const pick = el("div", "pick", el("div", "town", q, hitBox), near);
+  local.append(el("h2", "", "Local news"), pick, crumbs, say, places, heads, about);
   const SUB = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i", "ð": "d", "þ": "th" };
   const key = s => s.toLowerCase().replace(/[łøđßæœıðþ]/g, c => SUB[c]).normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");  // same as key() in build_dir.py
   const km = (a, b, c, d) => 111.2 * Math.hypot(a - c, (b - d) * Math.cos(a * Math.PI / 180));
@@ -179,40 +241,61 @@ const local = el("section", "local"); $("local").append(local); let openLocal;
   const ago = t => { const m = Math.max(0, Math.floor((Date.now() / 1000 - t) / 60)), h = Math.floor(m / 60), d = Math.floor(h / 24); return m < 1 ? "just now" : m < 60 ? m + " min ago" : h < 24 ? h + (h === 1 ? " hour ago" : " hours ago") : d + (d === 1 ? " day ago" : " days ago"); };
   const cities = [], byId = new Map(), shards = new Map(); let P, run = 0, asks = 0, hits = [], sel = -1, wait;
   const nearest = (la, lo, n, skip) => cities.filter(c => c.id !== skip).map(c => [km(la, lo, c.la, c.lo), c]).sort((a, b) => a[0] - b[0]).slice(0, n);
-  const fill = (s, label, rows) => { s.replaceChildren(new Option(label, ""), ...rows.map(r => new Option(r[1], r[0]))); s.disabled = !rows.length; };
-  const country = () => P.c.find(c => c[0] === cc.value), region = () => country()?.[4].find(r => r[0] === reg.value);
   const save = v => { try { localStorage.setItem(KEEP, v); } catch {} };
-  const clear = t => { run++; heads.replaceChildren(); about.replaceChildren(); more.hidden = true; say.textContent = t; };
-  function pickCountry() {
-    const c = country(); fill(reg, "State or region", c ? c[4].map(r => [r[0], r[1] || "Other places"]) : []); fill(city, "City", []);
-    if (c?.[4].length === 1) { reg.value = c[4][0][0]; pickRegion(); } else pickRegion.national();
-  }
-  function pickRegion() {
-    const r = region(); fill(city, "City", r ? r[2].map(x => [x[0], x[1]]) : []);
-    if (r?.[2].length === 1) { city.value = r[2][0][0]; show(byId.get(city.value)); } else pickRegion.national();
-  }
-  pickRegion.national = () => { const c = country(), ask = !c ? "Pick a country, or type your town." : reg.value ? "Pick a city." : c[4].length ? "Pick a state or region." : ""; c?.[3] && !reg.value ? show({ id: "c-" + c[0], n: c[1], nat: true }, ask) : clear(ask); };
-  function choose(c) { cc.value = c.cc; fill(reg, "State or region", country()[4].map(r => [r[0], r[1] || "Other places"])); reg.value = c.a1; fill(city, "City", region()[2].map(x => [x[0], x[1]])); city.value = c.id; show(c); }
-  async function show(c, ask) {
-    clear("Loading headlines from " + c.n + "…"); const me = run, items = []; let L, all = false; save(c.id);
+  const clear = t => { run++; places.replaceChildren(); heads.replaceChildren(); about.replaceChildren(); cityNav.replaceChildren(); city = null; local.classList.remove("city"); pick.hidden = false; title(); say.textContent = t; };
+  // Lists you click through: #local/world, #local/US, #local/US/VA, #local/US/VA/4758390. The browser's Back button steps back up.
+  const CONT = { NA: "North America", EU: "Europe", AS: "Asia", AF: "Africa", SA: "South America", OC: "Oceania" };
+  const path = (...x) => "#local/" + x.map(encodeURIComponent).join("/"), to = (text, ...x) => make("a", { href: path(...x), dir: "auto" }, text), named = r => r[1] || "Other places";
+  const trail = (...x) => crumbs.replaceChildren(...x.flatMap((k, i) => i ? [el("i", "", "›"), k] : [k]));
+  const choose = c => { const h = path(c.cc, c.a1, c.id); location.hash === h ? route() : location.hash = h; };
+  route = () => {
+    if (!P) return;
+    let [, a, b, id] = location.hash.split("/").map(decodeURIComponent);
+    if (!a) { let was = ""; try { was = localStorage.getItem(KEEP) || ""; } catch {} const c = byId.get(was); if (c) { history.replaceState(null, "", path(c.cc, c.a1, c.id)); [a, b, id] = [c.cc, c.a1, c.id]; } }
+    const c = P.c.find(x => x[0] === a), r = c?.[4].find(x => x[0] === b), town = byId.get(id), W = () => to("World", "world"), here = t => el("b", "", t); scrollTo({ top: 0, behavior: "instant" });
+    if (r && town) { trail(W(), to(c[1], a), to(named(r), a, b), here(town.n)); return show(town); }
+    if (r) { clear("Pick a city."); trail(W(), to(c[1], a), here(named(r))); return places.append(...r[2].map(x => to(x[1], a, b, x[0]))); }
+    if (c && (b === "national" || !c[4].length)) { b ? trail(W(), to(c[1], a), here("National news")) : trail(W(), here(c[1])); return show({ id: "c-" + a, n: c[1], nat: true }); }
+    if (c) { clear(c[4].length > 1 ? "Pick a state or region." : "Pick a city."); trail(W(), here(c[1])); if (c[3]) places.append(to("National news", a, "national"));
+      return places.append(...(c[4].length > 1 ? c[4].map(x => to(named(x), a, x[0])) : c[4][0][2].map(x => to(x[1], a, c[4][0][0], x[0])))); }
+    clear("Pick a country, or type your town."); trail(here("World"));
+    for (const k in CONT) places.append(el("h3", "", CONT[k]), ...P.c.filter(x => x[2] === k).map(x => to(x[1], x[0])));
+  };
+  async function show(c) {
+    clear("Loading headlines from " + c.n + "…"); local.classList.add("city"); pick.hidden = true; title(c.n, "Loading the headlines…"); const me = run, items = []; let L, all = false; if (!c.nat) save(c.id);
     try { L = await get("d/" + c.id + ".json"); } catch { if (me === run) say.textContent = "The local headlines didn't load. Try again in a minute."; return; }
     if (me !== run) return;
-    L = L.slice(0, 20); let left = L.length, last = 0; const quiet = new Set();
+    L = L.slice(0, 20); let left = L.length, last = 0; const quiet = new Set(), open = new Set();
+    // The city's own front page, laid out like the bulletin: Latest, then a section for each topic.
+    const row = x => { const a = link(x); a.dir = "auto"; return el("div", "", a, el("div", "by", el("b", "", x.o), " · " + ago(x.t))); };
+    const part = (name, l) => {
+      const box = el("div", "list", ...l.slice(0, open.has(name) ? 60 : 5).map(row)), s = el("section", "", el("h2", "", name), box);
+      if (l.length > 5 && !open.has(name)) { const m = make("button", { type: "button" }, "Show " + (Math.min(l.length, 60) - 5) + " more"); m.className = "more"; m.onclick = () => { open.add(name); box.append(...l.slice(5, 60).map(row)); m.remove(); }; s.append(m); }
+      const a = make("a", { href: location.hash }, name); a.onclick = e => { e.preventDefault(); s.scrollIntoView(); }; return [s, a];
+    };
     const draw = () => {
-      const seen = new Set(), rows = items.sort((a, b) => b.t - a.t).filter(x => { const k = key(x.h); return !seen.has(k) && seen.add(k); }), n = new Set(rows.map(x => x.o)).size;
-      heads.replaceChildren(...rows.slice(0, all ? 90 : 12).map(x => { const a = link(x); a.dir = "auto"; return el("div", "", a, el("div", "by", el("b", "", x.o), " · " + ago(x.t))); }));
-      more.hidden = all || rows.length <= 12; more.textContent = "Show " + (Math.min(rows.length, 90) - 12) + " more"; more.onclick = () => { all = true; draw(); };
-      say.textContent = rows.length ? (c.nat ? "National news, newest first." : "Newest first, from " + n + (n === 1 ? " outlet" : " outlets") + " in " + c.n + ".") + (ask ? " " + ask : "") : left ? say.textContent : "No outlet in " + c.n + " answered just now. Try again in a few minutes.";
+      const seen = new Set(), old = Date.now() / 1000 - 14 * 86400; let rows = items.sort((a, b) => b.t - a.t).filter(x => { const k = key(x.h); return !seen.has(k) && seen.add(k); });
+      const fresh = rows.filter(x => x.t > old); if (fresh.length >= 12) rows = fresh;
+      if (!rows.length) { if (!left) say.textContent = "No outlet in " + c.n + " answered just now. Try again in a few minutes."; return; }
+      // Latest: newest first, without obituaries and opinion, and at most three from one outlet while others have news
+      const per = {}, news = rows.filter(x => x.s !== "obits" && x.s !== "opinion"), few = news.filter(x => (per[x.o] = (per[x.o] || 0) + 1) <= 3), top = (few.length >= 9 ? few : news.length ? news : rows).slice(0, 9);
+      const lead = top.find(x => /crime|politics|schools|health|business|traffic|weather/.test(x.s)) || top.find(x => x.s && x.s !== "nation") || top[0], used = new Set(top), by = {}; for (const x of rows) if (!used.has(x)) (by[x.s] ||= []).push(x);
+      const rest = by[""] || []; for (const k in by) if (k && by[k].length < 2) { rest.push(...by[k]); delete by[k]; } delete by[""]; rest.sort((a, b) => b.t - a.t);
+      const late = k => (k === "obits") * 2 + (k === "nation"), parts = Object.keys(by).sort((a, b) => late(a) - late(b) || by[b].length - by[a].length).map(k => part(TOPICS[k], by[k])); if (rest.length) parts.push(part(parts.length ? "More from " + c.n : "More", rest));
+      const a = link(lead, "lead"), side = parts[0]; a.dir = "auto";
+      heads.replaceChildren(el("div", side ? "top" : "top one", el("div", "", el("h2", "", "Latest"), a, el("div", "by", el("b", "", lead.o), " · " + ago(lead.t)), el("div", "next", ...top.filter(x => x !== lead).map(row))), side && side[0]), el("div", "secs", ...parts.slice(1).map(x => x[0])));
+      cityNav.replaceChildren(...parts.map(x => x[1])); city = rows; say.textContent = "";
+      const n = new Set(rows.map(x => x.o)).size; title(c.n, (c.nat ? "National news from " : "The latest from ") + n + (n === 1 ? " outlet" : " outlets") + (c.nat ? "" : " in and around the city") + ", as of " + clock(new Date()) + ".");
     };
     const sites = () => { const kids = ["Outlets: "]; L.forEach((o, i) => { const a = make("a", { href: o.s, target: "_blank", rel: "noopener noreferrer", dir: "auto" }, o.n); kids.push(i ? ", " : "", a, quiet.has(i) ? " (not answering)" : ""); });
       const by = c.nat ? [] : nearest(c.la, c.lo, 6, c.id).filter(x => x[0] <= FAR); if (by.length) { kids.push(el("br"), "Nearby: "); by.forEach(([d, x], i) => { const b = make("button", { type: "button" }, x.n); b.onclick = () => choose(x); kids.push(i ? ", " : "", b, " " + dist(d)); }); }
-      about.replaceChildren(...kids); };
+      kids.push(el("br"), "Stories are sorted into topics automatically, so a few may land in the wrong one."); about.replaceChildren(...kids); };
     sites();
     L.forEach(async (o, i) => {
       let r; try { r = await get("api/h/" + c.id + "/" + i); } catch { r = {}; }
       if (me !== run) return; left--;
-      if (r.items) { for (const [h, u, t] of r.items) if (/^https?:/.test(u)) items.push({ h, u, t, o: o.n }); } else { quiet.add(i); sites(); }
-      if (!left || Date.now() - last > 400) { last = Date.now(); draw(); }
+      if (r.items) { for (const [h, u, t, l] of r.items) if (/^https?:/.test(u)) items.push({ h, u, t, o: o.n, s: topic(h, u, l ? l.split("|") : []) }); } else { quiet.add(i); sites(); }
+      if (!left || (Date.now() - last > 1500 && items.length > 11)) { last = Date.now(); draw(); }
     });
   }
   // typing a town: every town of 1,000+ people is known, and leads to the nearest city that has an outlet
@@ -243,7 +326,6 @@ const local = el("section", "local"); $("local").append(local); let openLocal;
     if (!hits.length) hitBox.append(el("li", "", "No town found with an outlet nearby."));
     hitBox.hidden = false; q.setAttribute("aria-expanded", "true"); mark(hits.length ? 0 : -1);
   }
-  cc.onchange = pickCountry; reg.onchange = pickRegion; city.onchange = () => city.value ? show(byId.get(city.value)) : pickRegion.national();
   q.oninput = () => { clearTimeout(wait); wait = setTimeout(search, 120); }; q.onblur = () => setTimeout(shut, 150);
   q.onkeydown = e => { if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hits.length) { e.preventDefault(); mark((sel + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length); } else if (e.key === "Enter") { e.preventDefault(); go(sel); } else if (e.key === "Escape") shut(); };
   near.onclick = () => { if (!navigator.geolocation) return void (say.textContent = "This browser can't share a location. Type your town instead."); say.textContent = "Finding the nearest city…";
@@ -251,10 +333,7 @@ const local = el("section", "local"); $("local").append(local); let openLocal;
   q.disabled = near.disabled = true;
   openLocal = () => { openLocal = () => {}; say.textContent = "Loading the list of places…"; get("places.json").then(d => {
     P = d; for (const c of P.c) for (const r of c[4]) for (const [id, n, la, lo] of r[2]) { const x = { id, n, la, lo, cc: c[0], a1: r[0], r: r[1], k: key(n) }; cities.push(x); byId.set(id, x); }
-    fill(cc, "Country", P.c); q.disabled = near.disabled = false;
-    let was = ""; try { was = localStorage.getItem(KEEP) || ""; } catch {}
-    if (byId.has(was)) return choose(byId.get(was));
-    const home = was.startsWith("c-") ? was.slice(2) : (navigator.language.split("-")[1] || "").toUpperCase(); if (P.c.some(c => c[0] === home)) cc.value = home; pickCountry();
+    q.disabled = near.disabled = false; route();
   }).catch(() => { say.textContent = "Local news didn't load. Reload the page to try again."; }); };
 }
 $("app").append(
@@ -264,20 +343,21 @@ $("app").append(
 toPercents(document.querySelector(".wide"));
 $("jump").append(...["Markets", ...SECS.map(s => s[0])].map(s => { const a = el("a", "", s); a.href = "#s-" + s.replace(/\W+/g, "-"); return a; }));
 // Local news has its own view at #local, so the front page only carries a link to it
-const tab = el("a", "", "Local news"); tab.href = "#local"; $("jump").prepend(tab);
+const tab = el("a", "", "Local news"); tab.href = "#local"; $("jump").prepend(tab, cityNav);
 let wasLocal = false;
 function view() {
-  const q = !!$("find").value.trim(), l = location.hash === "#local";
+  const q = !!$("find").value.trim(), l = /^#local(\/|$)/.test(location.hash);
   $("found").hidden = !q; $("local").hidden = q || !l; $("app").hidden = q || l; $("jump").style.visibility = q ? "hidden" : "";
-  tab.textContent = l ? "← All news" : "Local news"; tab.href = l ? "#" : "#local"; for (const a of $("jump").children) if (a !== tab) a.hidden = l;
-  if (l) openLocal(); if (l !== wasLocal && (l || !location.hash)) scrollTo(0, 0); wasLocal = l;
+  tab.textContent = l ? "← All news" : "Local news"; tab.href = l ? "#" : "#local"; for (const a of $("jump").children) if (a !== tab && a !== cityNav) a.hidden = l;
+  cityNav.style.display = l ? "contents" : "none"; if (!l) title();
+  if (l) openLocal(); if (l !== wasLocal && (l || !location.hash)) scrollTo({ top: 0, behavior: "instant" }); wasLocal = l;
 }
-addEventListener("hashchange", view);
+addEventListener("hashchange", () => { view(); if (wasLocal) route(); });
 $("find").oninput = () => {
-  const q = $("find").value.trim().toLowerCase(), hits = q ? N.filter(n => (n.h + " " + n.o).toLowerCase().includes(q)) : [];
+  const q = $("find").value.trim().toLowerCase(), mine = wasLocal && city, hits = q ? (mine || N).filter(n => (n.h + " " + n.o).toLowerCase().includes(q)) : [];
   view();
   $("found").replaceChildren(el("h2", "", hits.length ? hits.length + (hits.length === 1 ? " headline" : " headlines") : "No headlines match"),
-    ...(hits.length ? hits.slice(0, 80).map(n => el("div", "row", el("span", "by", when(n)), el("span", "by", el("b", "", n.o)), link(n))) : [el("p", "none", "Try another word, or an outlet's name.")]));
+    ...(hits.length ? hits.slice(0, 80).map(n => el("div", "row", el("span", "by", mine ? day(new Date(n.t * 1000)) : when(n)), el("span", "by", el("b", "", n.o)), link(n))) : [el("p", "none", "Try another word, or an outlet's name.")]));
 };
 function light(t) {
   document.documentElement.dataset.theme = t;
@@ -287,8 +367,6 @@ function light(t) {
 $("lamp").onclick = () => light(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 view();
 light(document.documentElement.dataset.theme);
-const h = new Date().getHours();
-$("hello").textContent = (h < 5 ? "Up late?" : h < 12 ? "Good morning." : h < 17 ? "Good afternoon." : "Good evening.") + " Headlines from " + now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ", " + clock(now) + ".";
 $("srcs").textContent = "Sources: " + [...new Set(N.map(n => n.o))].sort().join(", ") + ".";
 </script>
 </body>
