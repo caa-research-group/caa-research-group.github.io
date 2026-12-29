@@ -209,35 +209,9 @@
       .top { display: block; position: static; }
       .chat { position: absolute; top: 68px; left: auto; right: calc((100% - 720px) / 4 - 160px); width: 320px; margin-top: 0; }
     }
-    /* Small notice link, top right of the page. */
-    .si-note {
-      position: absolute; top: 16px; right: 16px; z-index: 5;
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px 5px 10px;
-      border: 1px solid var(--line); border-radius: 999px;
-      background: var(--card); color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 13px; line-height: 1.4; text-decoration: none; white-space: nowrap;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
-      animation: si-in .6s ease-out both;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .si-note:hover, .si-note:focus-visible { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
-    .si-dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    .si-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: si-ping 2s ease-out infinite; }
-    .si-arrow { color: var(--accent); transition: transform .2s; }
-    .si-note:hover .si-arrow { transform: translateX(3px); }
-    @keyframes si-ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
-    @keyframes si-in { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      .si-note, .si-dot::after { animation: none; }
-      .si-arrow { transition: none; }
-    }
-    @media print { .si-note { display: none; } }
   </style>
 </head>
 <body>
-  <a class="si-note" href="superintelligence/"><span class="si-dot" aria-hidden="true"></span>Superintelligence notice <span class="si-arrow" aria-hidden="true">&rarr;</span></a>
   <main>
     <div class="top">
       <div class="intro">
@@ -293,6 +267,7 @@
       <li><a href="congress/"><strong>What's live in Congress.</strong></a> The biggest issues in Congress right now, where each party stands, and what's been committed to.</li>
       <li><a href="congress-statements/"><strong>Congress live.</strong></a> Members' latest video and written statements, in one place.</li>
       <li><a href="legal-help/"><strong>Legal help by state.</strong></a> Free and low-cost legal help and government services, state by state.</li>
+      <li><a href="superintelligence/"><strong>Getting ready for smarter AI.</strong></a> A plain guide for your household. As of December 2026, AI itself is roughly keeping pace with the AI 2027 forecast, but that forecast has been <a href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/">less accurate about how society would change</a>. Of the 76 predictions <a href="https://ai2027tracker.com/">one independent tracker</a> has judged so far, it rates 50 accurate, 18 partly accurate and 8 wrong.</li>
       <li><a href="coupons/"><strong>Grocery coupons.</strong></a> Weekly ads and coupons from grocery chains in every U.S. state.</li>
       <li><a href="papers/"><strong>Research papers.</strong></a> Math and science results that credit an AI lab or its models, sorted by field, with how well each one has been checked.</li>
       <li><a href="benchmarks/"><strong>AI benchmarks.</strong></a> The top AI models on each test, on one page, with a link to every source.</li>
