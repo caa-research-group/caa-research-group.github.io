@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-75MrlTWGMgBVZSu0GKYrc/cqAD+qzY5/4HTfB9yroY4='; script-src 'sha256-0/Tf0bIJNFCPe0aeT18iqd6d8sJsMqtaCH/dLHMUgyM=' 'sha256-Ua6mKy9W6a6QiwyIIeEkPgHgOYqm7e09oJI69csRVqw='; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ASbu4U2s4zwo07WT93T+auv2jL2GxMjwtvPeir1UtJo='; script-src 'sha256-0/Tf0bIJNFCPe0aeT18iqd6d8sJsMqtaCH/dLHMUgyM=' 'sha256-Ua6mKy9W6a6QiwyIIeEkPgHgOYqm7e09oJI69csRVqw='; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
@@ -168,6 +168,22 @@ body{overflow-x:clip}
 @media (max-width:700px){#front{margin-top:26px}.dir{grid-template-columns:minmax(0,1fr);gap:16px}.dir p a{padding:3px 0}
 .board .bh{display:none}.board a{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 13px}.board a>strong{grid-column:1/-1}.board .c:before{content:attr(data-g);display:block;font-size:.8rem;color:var(--mut)}
 .ld{display:none}.lm{display:block}.map .lm text{font-size:33px;stroke-width:6px}.cmpb li{padding:9px 7px}[data-d="3"] .f3 .map{margin-top:0}}
+
+/* one green look for the picker and the prices */
+:root,.js:not(.picked) [data-d="4"]{--bg:#0b3a26;--card:#114b32;--fg:#eafff2;--mut:#a9d9bd;--line:#23664a;--acc:#7ff0ad;--on:#06281a;--soft:#1b6143;--edge:#0b3a26;--land:#23664a;--gold:#7ff0ad}
+@media (prefers-color-scheme:dark){:root,.js:not(.picked) [data-d="4"]{--bg:#0a1f15;--card:#11301f;--fg:#e4faec;--mut:#9cc7ae;--line:#21492f;--acc:#6fe3a0;--on:#04170d;--soft:#17422b;--edge:#0a1f15;--land:#21492f;--gold:#6fe3a0}}
+.js:not(.picked) [data-d="4"]{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.js:not(.picked) [data-d="4"] main{max-width:1120px;padding:16px 20px 48px}
+.js:not(.picked) [data-d="4"] h1{font-size:clamp(2rem,5vw,2.9rem);font-weight:800;letter-spacing:-.02em;margin:12px 0 6px}
+.js:not(.picked) [data-d="4"] .lede{border:0;padding-bottom:0}
+.js:not(.picked) .near4{font:800 1.5rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;color:var(--fg);margin:24px 0 0}
+.js:not(.picked) [data-d="4"] .pickrow :is(input,button){font-size:1.05rem;padding:11px 18px;border:1.5px solid var(--acc);border-radius:99px}
+.js:not(.picked) [data-d="4"] .pickrow button{background:var(--acc);color:var(--on);font-weight:650}
+.js:not(.picked) [data-d="4"] .town{max-width:380px}
+#names{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:1rem}
+#names a{padding:5px 0;font-weight:550}
+input::placeholder{color:var(--mut);opacity:1}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:15px;height:15px;cursor:pointer;background:var(--acc);clip-path:polygon(15% 0,50% 35%,85% 0,100% 15%,65% 50%,100% 85%,85% 100%,50% 65%,15% 100%,0 85%,35% 50%,0 15%)}
 </style>
 <script>(function(){var d=document.documentElement,h=location.hash.slice(1,3).toUpperCase(),s='';d.className='js';
 try{s=localStorage.getItem('coupon-state')||'';}catch(e){}
